@@ -1,0 +1,45 @@
+# Default training configuration
+# CS1503 — Project 06: Self-Supervised SAR Despeckling
+# Override individual keys on the command line: python train.py --loss bias_corrected_mse
+
+# Data
+train_dir:   "data/processed/patches/train"
+val_dir:     "data/processed/patches/val"
+pair_dir:    null       # null → single-image / synthetic mode
+synthetic:   true       # true → SyntheticSARDataset (for initial experiments)
+clean_dir:   "data/processed/patches/clean_train"
+
+# Model
+base_channels: 64
+depth:         4
+input_domain:  "log"   # 'log' or 'intensity'
+
+# Loss (Variant A1 — main result)
+loss:       "gamma_nll"
+L:          1           # number of looks (1 for SLC)
+whitening:  true
+
+# Optimiser
+lr:           0.0001
+weight_decay: 0.00001
+grad_clip:    1.0
+
+# Schedule
+max_epochs:          100
+early_stop_patience: 15
+T_max:               100
+
+# Training
+batch_size:  16
+patch_size:  256
+num_workers: 4
+seed:        42
+
+# Logging
+use_wandb:     false
+wandb_project: "sar-despeckling"
+run_name:      "run"
+
+# Output
+checkpoint_dir: "checkpoints"
+log_interval:   10

@@ -1,0 +1,29 @@
+# Ablation A2: Bias-corrected MSE instead of Gamma NLL
+# All other settings identical to default.yaml
+
+train_dir:   "data/processed/patches/train"
+val_dir:     "data/processed/patches/val"
+pair_dir:    null
+synthetic:   true
+clean_dir:   "data/processed/patches/clean_train"
+base_channels: 64
+depth:         4
+input_domain:  "log"
+loss:       "bias_corrected_mse"
+L:          1
+whitening:  true
+lr:           0.0001
+weight_decay: 0.00001
+grad_clip:    1.0
+max_epochs:          100
+early_stop_patience: 15
+T_max:               100
+batch_size:  16
+patch_size:  256
+num_workers: 4
+seed:        42
+use_wandb:   false
+wandb_project: "sar-despeckling"
+run_name:    "ablation_a2_bias_mse"
+checkpoint_dir: "checkpoints"
+log_interval:   10
