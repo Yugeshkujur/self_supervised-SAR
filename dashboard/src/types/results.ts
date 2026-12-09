@@ -1,5 +1,6 @@
 export type ScreenId =
   | "overview"
+  | "live"
   | "viewer"
   | "experiments"
   | "training"
@@ -180,4 +181,53 @@ export interface TrainingLogRun {
   epochs: EpochPoint[];
   bestEpoch: number;
   bestValLoss: number;
+}
+
+export interface TrainedModelInfo {
+  id: string;
+  label: string;
+  loss: string;
+  L: number;
+  whitening: boolean;
+  base_channels: number;
+  depth: number;
+  input_domain: string;
+  size_mb: number;
+}
+
+export interface SamplePatchInfo {
+  name: string;
+  label: string;
+}
+
+export interface LiveInferenceMetrics {
+  ratio_mean: number;
+  ratio_std: number;
+  ratio_ENL: number;
+  EPI: number;
+  ENL_noisy: number;
+  ENL_despeckled: number;
+  PSNR?: number;
+  SSIM?: number;
+}
+
+export interface LiveInferenceResponse {
+  checkpoint: string;
+  input_name: string;
+  input_format: string;
+  input_dtype: string;
+  image_shape: [number, number];
+  is_radiometrically_valid: boolean;
+  L: number;
+  input_domain: string;
+  whitening_note: string;
+  device: string;
+  elapsed_ms: number;
+  preview_db_range: [number, number];
+  metrics: LiveInferenceMetrics;
+  noisy_preview_url: string;
+  despeckled_preview_url: string;
+  ratio_preview_url: string;
+  ratio_slider_url?: string;
+  despeckled_npy_b64: string;
 }

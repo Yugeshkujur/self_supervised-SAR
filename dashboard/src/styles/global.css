@@ -655,3 +655,112 @@ pre,
   color: var(--color-burgundy);
   padding: var(--space-2) 0;
 }
+
+/* Live Inference Dropzone */
+.live-grid {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+.live-panel {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-top: 4px solid var(--color-burgundy);
+  border-radius: var(--radius-md);
+  padding: var(--space-6);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.dropzone {
+  position: relative;
+  border: 2px dashed var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-cream);
+  padding: var(--space-8) var(--space-6);
+  text-align: center;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  transition: border-color 140ms ease, background-color 140ms ease;
+}
+
+.dropzone:hover,
+.dropzone--active {
+  border-color: var(--color-burgundy);
+  background: #FAF3DC;
+}
+
+.dropzone-title {
+  font-family: var(--font-serif);
+  font-size: var(--text-lg);
+  font-weight: 600;
+  color: var(--color-burgundy);
+}
+
+.dropzone-sub {
+  font-size: var(--text-sm);
+  color: var(--color-ink-muted);
+}
+
+.sr-only-input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.live-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  align-items: center;
+}
+
+.live-samples {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--color-border);
+}
+
+.live-triptych {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: var(--space-4);
+}
+
+.triptych-card {
+  margin: 0;
+  background: var(--color-cream);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  padding: var(--space-3);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  align-items: center;
+}
+
+.triptych-card img {
+  width: 100%;
+  max-width: 320px;
+  aspect-ratio: 1 / 1;
+  object-fit: contain;
+  border: 1px solid var(--color-border);
+  background: var(--color-ink);
+}
+
+.triptych-card figcaption {
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--color-burgundy);
+}

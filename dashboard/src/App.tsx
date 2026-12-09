@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { RadiometricBiasScreen } from "./components/bias/RadiometricBiasScreen";
 import { ExperimentTableScreen } from "./components/experiments/ExperimentTableScreen";
 import { DashboardShell } from "./components/layout/DashboardShell";
+import { LiveInferenceScreen } from "./components/live/LiveInferenceScreen";
 import { OverviewScreen } from "./components/overview/OverviewScreen";
 import { TrainingMonitorScreen } from "./components/training/TrainingMonitorScreen";
 import { ImageViewerScreen } from "./components/viewer/ImageViewerScreen";
@@ -68,6 +69,8 @@ export function App() {
           runState={currentRunState}
         />
       )}
+
+      {activeScreen === "live" && <LiveInferenceScreen />}
 
       {activeScreen === "viewer" && (
         <ImageViewerScreen manifestState={manifestState} />

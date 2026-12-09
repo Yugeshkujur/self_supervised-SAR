@@ -8,6 +8,7 @@ interface NavItem {
 
 const NAV_ITEMS: readonly NavItem[] = [
   { id: "overview", label: "Overview" },
+  { id: "live", label: "Live inference" },
   { id: "viewer", label: "Image viewer" },
   { id: "experiments", label: "Experiment table" },
   { id: "training", label: "Training monitor" },

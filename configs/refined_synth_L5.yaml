@@ -1,0 +1,37 @@
+# Refined Non-Blind Log-Residual U-Net (L=5 multi-look GRD & general SAR images)
+train_dir:   "data/processed/patches/train"
+val_dir:     "data/processed/patches/val"
+pair_dir:    null
+synthetic:   true
+clean_dir:   "data/processed/patches/clean_train"
+
+base_channels: 32
+depth:         4
+input_domain:  "log"
+blind_spot:    false
+upsample_mode: "bilinear"
+residual:      true
+
+loss:       "gamma_nll"
+L:          5
+whitening:  false
+
+lr:           0.0005
+weight_decay: 0.00001
+grad_clip:    1.0
+
+max_epochs:          8
+early_stop_patience: 4
+T_max:               8
+
+batch_size:  8
+patch_size:  256
+num_workers: 0
+seed:        42
+
+use_wandb:     false
+wandb_project: "sar-despeckling"
+run_name:      "refined_log_residual_L5"
+
+checkpoint_dir: "checkpoints"
+log_interval:   5

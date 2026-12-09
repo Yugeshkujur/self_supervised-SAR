@@ -1,4 +1,5 @@
 import { useId, useState, type KeyboardEvent, type PointerEvent } from "react";
+import { SAR_COLORMAPS, type ColormapId } from "../../lib/colormaps";
 import type { LoadState, PreviewManifest } from "../../types/results";
 import { Badge } from "../ui/Badge";
 import { Button } from "../ui/Button";
@@ -9,24 +10,6 @@ interface ImageViewerScreenProps {
   manifestState: LoadState<PreviewManifest>;
   className?: string;
 }
-
-type ColormapId = "grayscale" | "viridis" | "inferno";
-
-const COLORMAPS: Record<
-  Exclude<ColormapId, "grayscale">,
-  { r: string; g: string; b: string }
-> = {
-  viridis: {
-    r: "0.2670 0.2823 0.2788 0.2590 0.2297 0.1994 0.1727 0.1490 0.1276 0.1206 0.1579 0.2461 0.3692 0.5160 0.6785 0.8456 0.9932",
-    g: "0.0049 0.0950 0.1755 0.2515 0.3224 0.3876 0.4488 0.5081 0.5669 0.6258 0.6838 0.7389 0.7889 0.8312 0.8637 0.8873 0.9062",
-    b: "0.3294 0.4173 0.4834 0.5247 0.5457 0.5546 0.5579 0.5573 0.5506 0.5335 0.5017 0.4520 0.3829 0.2943 0.1895 0.0997 0.1439",
-  },
-  inferno: {
-    r: "0.0015 0.0423 0.1293 0.2383 0.3415 0.4412 0.5409 0.6401 0.7357 0.8224 0.8943 0.9470 0.9784 0.9879 0.9746 0.9476 0.9884",
-    g: "0.0005 0.0281 0.0473 0.0366 0.0623 0.0993 0.1347 0.1714 0.2159 0.2752 0.3534 0.4492 0.5579 0.6753 0.7977 0.9174 0.9984",
-    b: "0.0139 0.1411 0.2908 0.3964 0.4294 0.4316 0.4151 0.3811 0.3302 0.2661 0.1936 0.1153 0.0349 0.0653 0.2063 0.4107 0.6449",
-  },
-};
 
 function clampSplit(val: number): number {
   return Math.max(0, Math.min(100, Math.round(val)));
@@ -273,9 +256,9 @@ export function ImageViewerScreen({
               {colormap !== "grayscale" && (
                 <filter id={filterId} colorInterpolationFilters="sRGB">
                   <feComponentTransfer>
-                    <feFuncR type="table" tableValues={COLORMAPS[colormap].r} />
-                    <feFuncG type="table" tableValues={COLORMAPS[colormap].g} />
-                    <feFuncB type="table" tableValues={COLORMAPS[colormap].b} />
+                    <feFuncR type="table" tableValues={SAR_COLORMAPS[colormap].r} />
+                    <feFuncG type="table" tableValues={SAR_COLORMAPS[colormap].g} />
+                    <feFuncB type="table" tableValues={SAR_COLORMAPS[colormap].b} />
                   </feComponentTransfer>
                 </filter>
               )}

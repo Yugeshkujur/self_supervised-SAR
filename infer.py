@@ -205,6 +205,9 @@ def load_checkpoint_and_model(
         base_channels=int(cfg["base_channels"]),
         depth=int(cfg["depth"]),
         input_domain=str(cfg["input_domain"]),
+        blind_spot=bool(cfg.get("blind_spot", True)),
+        upsample_mode=str(cfg.get("upsample_mode", "transpose")),
+        residual=bool(cfg.get("residual", False)),
     ).to(device)
     model.load_state_dict(ckpt["model"])
     model.eval()
@@ -266,22 +269,30 @@ def tiled_infer(
     device: torch.device,
     tile_size: int = 256,
     overlap: int = 32,
+    border_pad: int = 32,
 ) -> np.ndarray:
     """
     Run model.eval() + torch.no_grad() over overlapping tiles with cosine blending.
 
-    Pads by reflection when input is smaller than tile_size and crops back to
-    the exact input (H, W) shape.
+    Applies reflection padding around all outer edges (eliminating Conv2d zero-pad
+    border halos) and crops back to the exact input (H, W) shape.
     """
     H, W = preproc_img.shape
     stride = tile_size - overlap
     if stride <= 0:
         raise ValueError("tile_size must be strictly greater than overlap.")
 
-    pad_h = max(tile_size - H, 0)
-    pad_w = max(tile_size - W, 0)
-    # Also ensure full-canvas coverage cleanly via reflection if larger than tile_size
-    work = reflect_pad_to_shape(preproc_img, pad_h, pad_w)
+    # Apply symmetric outer reflection padding so edge pixels never hit zero-padding
+    bpad = max(0, min(border_pad, max(min(H, W) - 1, 0)))
+    if bpad > 0:
+        padded_in = np.pad(preproc_img, ((bpad, bpad), (bpad, bpad)), mode="reflect")
+    else:
+        padded_in = preproc_img
+
+    Hp_in, Wp_in = padded_in.shape
+    pad_h = max(tile_size - Hp_in, 0)
+    pad_w = max(tile_size - Wp_in, 0)
+    work = reflect_pad_to_shape(padded_in, pad_h, pad_w)
     Hp, Wp = work.shape
 
     row_starts = _tile_starts(Hp, tile_size, stride)
@@ -302,7 +313,7 @@ def tiled_infer(
                 w_sum[r0 : r0 + tile_size, c0 : c0 + tile_size] += win
 
     merged = (acc / np.maximum(w_sum, 1e-12)).astype(np.float32)
-    return merged[:H, :W]
+    return merged[bpad : bpad + H, bpad : bpad + W]
 
 
 def _save_db_preview_pair(
