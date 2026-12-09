@@ -18,6 +18,9 @@ describe("OverviewScreen empty and error states", () => {
       />
     );
 
+    expect(
+      screen.getByRole("img", { name: /Machine Vision and Intelligence Lab/i })
+    ).toBeInTheDocument();
     expect(screen.getByRole("status")).toHaveTextContent(
       /No data found: run python evaluate\.py/
     );

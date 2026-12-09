@@ -1,3 +1,4 @@
+import mviLabLogo from "../../assets/mvi-lab-logo.png";
 import type { LoadState, NormalizedRunSummary, RunDescriptor } from "../../types/results";
 import { Badge } from "../ui/Badge";
 import { EmptyState } from "../ui/EmptyState";
@@ -49,6 +50,29 @@ export function OverviewScreen({
       aria-label="Run overview"
       className={className}
     >
+      <div className="hero-banner" aria-label="Research lab hero">
+        <div className="hero-logo-frame">
+          <img
+            src={mviLabLogo}
+            alt="Machine Vision and Intelligence Lab (MVI) logo"
+            className="hero-logo-img"
+          />
+        </div>
+        <div className="hero-copy">
+          <div className="hero-eyebrow">
+            <Badge variant="burgundy">Machine Vision &amp; Intelligence Lab</Badge>
+            <Badge variant="accent">NIT Jamshedpur · CS1503</Badge>
+          </div>
+          <h2 className="hero-title">
+            Self-Supervised SAR Despeckling with Exact Gamma-Statistics
+          </h2>
+          <p className="hero-desc">
+            Bias-corrected Noise2Noise MSE, exact Gamma NLL intensity loss, and spectral whitening
+            for spatially correlated Sentinel-1 SLC and GRD imagery.
+          </p>
+        </div>
+      </div>
+
       <SectionHeader
         title="Run overview"
         description="Headline despeckling metrics, radiometric fidelity, and reproducibility provenance loaded directly from results JSON."
