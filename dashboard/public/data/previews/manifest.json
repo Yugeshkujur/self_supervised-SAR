@@ -1,0 +1,524 @@
+{
+  "scenes": [
+    {
+      "id": "shoreline_garda",
+      "label": "Lake Garda East (Shoreline Edge)",
+      "sourcePatch": "test_000314.npy",
+      "sceneId": "S1A_IW_GRDH_1SDV_20240825T052731",
+      "split": "test",
+      "noisyUrl": "/data/previews/shoreline_garda_noisy.png",
+      "methods": [
+        {
+          "id": "real_a1_refined",
+          "label": "Ours A1 Refined (Non-blind Residual)",
+          "despeckledUrl": "/data/previews/shoreline_garda_real_a1_refined.png",
+          "despeckledStretchedUrl": "/data/previews/shoreline_garda_real_a1_refined_stretched.png",
+          "ratioUrl": "/data/previews/shoreline_garda_real_a1_refined_ratio.png"
+        },
+        {
+          "id": "real_a1_gamma_nll",
+          "label": "Ours A1 (Gamma NLL)",
+          "despeckledUrl": "/data/previews/shoreline_garda_real_a1_gamma_nll.png",
+          "despeckledStretchedUrl": "/data/previews/shoreline_garda_real_a1_gamma_nll_stretched.png",
+          "ratioUrl": "/data/previews/shoreline_garda_real_a1_gamma_nll_ratio.png"
+        },
+        {
+          "id": "real_a2_bias_mse",
+          "label": "Ablation A2 (Bias-MSE)",
+          "despeckledUrl": "/data/previews/shoreline_garda_real_a2_bias_mse.png",
+          "despeckledStretchedUrl": "/data/previews/shoreline_garda_real_a2_bias_mse_stretched.png",
+          "ratioUrl": "/data/previews/shoreline_garda_real_a2_bias_mse_ratio.png"
+        },
+        {
+          "id": "real_a4_standard_mse",
+          "label": "Ablation A4 (Std MSE)",
+          "despeckledUrl": "/data/previews/shoreline_garda_real_a4_standard_mse.png",
+          "despeckledStretchedUrl": "/data/previews/shoreline_garda_real_a4_standard_mse_stretched.png",
+          "ratioUrl": "/data/previews/shoreline_garda_real_a4_standard_mse_ratio.png"
+        },
+        {
+          "id": "baseline_sar2sar",
+          "label": "Baseline \u2014 SAR2SAR",
+          "despeckledUrl": "/data/previews/shoreline_garda_baseline_sar2sar.png",
+          "despeckledStretchedUrl": "/data/previews/shoreline_garda_baseline_sar2sar_stretched.png",
+          "ratioUrl": "/data/previews/shoreline_garda_baseline_sar2sar_ratio.png"
+        },
+        {
+          "id": "baseline_sar_cnn",
+          "label": "Baseline \u2014 SAR-CNN",
+          "despeckledUrl": "/data/previews/shoreline_garda_baseline_sar_cnn.png",
+          "despeckledStretchedUrl": "/data/previews/shoreline_garda_baseline_sar_cnn_stretched.png",
+          "ratioUrl": "/data/previews/shoreline_garda_baseline_sar_cnn_ratio.png"
+        }
+      ]
+    },
+    {
+      "id": "field_boundary_po",
+      "label": "Po Valley (Field Boundary Edge)",
+      "sourcePatch": "test_001207.npy",
+      "sceneId": "S1A_IW_GRDH_1SDV_20240825T052731",
+      "split": "test",
+      "noisyUrl": "/data/previews/field_boundary_po_noisy.png",
+      "methods": [
+        {
+          "id": "real_a1_refined",
+          "label": "Ours A1 Refined (Non-blind Residual)",
+          "despeckledUrl": "/data/previews/field_boundary_po_real_a1_refined.png",
+          "despeckledStretchedUrl": "/data/previews/field_boundary_po_real_a1_refined_stretched.png",
+          "ratioUrl": "/data/previews/field_boundary_po_real_a1_refined_ratio.png"
+        },
+        {
+          "id": "real_a1_gamma_nll",
+          "label": "Ours A1 (Gamma NLL)",
+          "despeckledUrl": "/data/previews/field_boundary_po_real_a1_gamma_nll.png",
+          "despeckledStretchedUrl": "/data/previews/field_boundary_po_real_a1_gamma_nll_stretched.png",
+          "ratioUrl": "/data/previews/field_boundary_po_real_a1_gamma_nll_ratio.png"
+        },
+        {
+          "id": "real_a2_bias_mse",
+          "label": "Ablation A2 (Bias-MSE)",
+          "despeckledUrl": "/data/previews/field_boundary_po_real_a2_bias_mse.png",
+          "despeckledStretchedUrl": "/data/previews/field_boundary_po_real_a2_bias_mse_stretched.png",
+          "ratioUrl": "/data/previews/field_boundary_po_real_a2_bias_mse_ratio.png"
+        },
+        {
+          "id": "real_a4_standard_mse",
+          "label": "Ablation A4 (Std MSE)",
+          "despeckledUrl": "/data/previews/field_boundary_po_real_a4_standard_mse.png",
+          "despeckledStretchedUrl": "/data/previews/field_boundary_po_real_a4_standard_mse_stretched.png",
+          "ratioUrl": "/data/previews/field_boundary_po_real_a4_standard_mse_ratio.png"
+        },
+        {
+          "id": "baseline_sar2sar",
+          "label": "Baseline \u2014 SAR2SAR",
+          "despeckledUrl": "/data/previews/field_boundary_po_baseline_sar2sar.png",
+          "despeckledStretchedUrl": "/data/previews/field_boundary_po_baseline_sar2sar_stretched.png",
+          "ratioUrl": "/data/previews/field_boundary_po_baseline_sar2sar_ratio.png"
+        },
+        {
+          "id": "baseline_sar_cnn",
+          "label": "Baseline \u2014 SAR-CNN",
+          "despeckledUrl": "/data/previews/field_boundary_po_baseline_sar_cnn.png",
+          "despeckledStretchedUrl": "/data/previews/field_boundary_po_baseline_sar_cnn_stretched.png",
+          "ratioUrl": "/data/previews/field_boundary_po_baseline_sar_cnn_ratio.png"
+        }
+      ]
+    },
+    {
+      "id": "urban_verona",
+      "label": "Verona City & Adige River (Urban Edges)",
+      "sourcePatch": "test_000673.npy",
+      "sceneId": "S1A_IW_GRDH_1SDV_20240825T052731",
+      "split": "test",
+      "noisyUrl": "/data/previews/urban_verona_noisy.png",
+      "methods": [
+        {
+          "id": "real_a1_refined",
+          "label": "Ours A1 Refined (Non-blind Residual)",
+          "despeckledUrl": "/data/previews/urban_verona_real_a1_refined.png",
+          "despeckledStretchedUrl": "/data/previews/urban_verona_real_a1_refined_stretched.png",
+          "ratioUrl": "/data/previews/urban_verona_real_a1_refined_ratio.png"
+        },
+        {
+          "id": "real_a1_gamma_nll",
+          "label": "Ours A1 (Gamma NLL)",
+          "despeckledUrl": "/data/previews/urban_verona_real_a1_gamma_nll.png",
+          "despeckledStretchedUrl": "/data/previews/urban_verona_real_a1_gamma_nll_stretched.png",
+          "ratioUrl": "/data/previews/urban_verona_real_a1_gamma_nll_ratio.png"
+        },
+        {
+          "id": "real_a2_bias_mse",
+          "label": "Ablation A2 (Bias-MSE)",
+          "despeckledUrl": "/data/previews/urban_verona_real_a2_bias_mse.png",
+          "despeckledStretchedUrl": "/data/previews/urban_verona_real_a2_bias_mse_stretched.png",
+          "ratioUrl": "/data/previews/urban_verona_real_a2_bias_mse_ratio.png"
+        },
+        {
+          "id": "real_a4_standard_mse",
+          "label": "Ablation A4 (Std MSE)",
+          "despeckledUrl": "/data/previews/urban_verona_real_a4_standard_mse.png",
+          "despeckledStretchedUrl": "/data/previews/urban_verona_real_a4_standard_mse_stretched.png",
+          "ratioUrl": "/data/previews/urban_verona_real_a4_standard_mse_ratio.png"
+        },
+        {
+          "id": "baseline_sar2sar",
+          "label": "Baseline \u2014 SAR2SAR",
+          "despeckledUrl": "/data/previews/urban_verona_baseline_sar2sar.png",
+          "despeckledStretchedUrl": "/data/previews/urban_verona_baseline_sar2sar_stretched.png",
+          "ratioUrl": "/data/previews/urban_verona_baseline_sar2sar_ratio.png"
+        },
+        {
+          "id": "baseline_sar_cnn",
+          "label": "Baseline \u2014 SAR-CNN",
+          "despeckledUrl": "/data/previews/urban_verona_baseline_sar_cnn.png",
+          "despeckledStretchedUrl": "/data/previews/urban_verona_baseline_sar_cnn_stretched.png",
+          "ratioUrl": "/data/previews/urban_verona_baseline_sar_cnn_ratio.png"
+        }
+      ]
+    },
+    {
+      "id": "agri_po",
+      "label": "Po Valley Fields (Agriculture)",
+      "sourcePatch": "test_001272.npy",
+      "sceneId": "S1A_IW_GRDH_1SDV_20240825T052731",
+      "split": "test",
+      "noisyUrl": "/data/previews/agri_po_noisy.png",
+      "methods": [
+        {
+          "id": "real_a1_refined",
+          "label": "Ours A1 Refined (Non-blind Residual)",
+          "despeckledUrl": "/data/previews/agri_po_real_a1_refined.png",
+          "despeckledStretchedUrl": "/data/previews/agri_po_real_a1_refined_stretched.png",
+          "ratioUrl": "/data/previews/agri_po_real_a1_refined_ratio.png"
+        },
+        {
+          "id": "real_a1_gamma_nll",
+          "label": "Ours A1 (Gamma NLL)",
+          "despeckledUrl": "/data/previews/agri_po_real_a1_gamma_nll.png",
+          "despeckledStretchedUrl": "/data/previews/agri_po_real_a1_gamma_nll_stretched.png",
+          "ratioUrl": "/data/previews/agri_po_real_a1_gamma_nll_ratio.png"
+        },
+        {
+          "id": "real_a2_bias_mse",
+          "label": "Ablation A2 (Bias-MSE)",
+          "despeckledUrl": "/data/previews/agri_po_real_a2_bias_mse.png",
+          "despeckledStretchedUrl": "/data/previews/agri_po_real_a2_bias_mse_stretched.png",
+          "ratioUrl": "/data/previews/agri_po_real_a2_bias_mse_ratio.png"
+        },
+        {
+          "id": "real_a4_standard_mse",
+          "label": "Ablation A4 (Std MSE)",
+          "despeckledUrl": "/data/previews/agri_po_real_a4_standard_mse.png",
+          "despeckledStretchedUrl": "/data/previews/agri_po_real_a4_standard_mse_stretched.png",
+          "ratioUrl": "/data/previews/agri_po_real_a4_standard_mse_ratio.png"
+        },
+        {
+          "id": "baseline_sar2sar",
+          "label": "Baseline \u2014 SAR2SAR",
+          "despeckledUrl": "/data/previews/agri_po_baseline_sar2sar.png",
+          "despeckledStretchedUrl": "/data/previews/agri_po_baseline_sar2sar_stretched.png",
+          "ratioUrl": "/data/previews/agri_po_baseline_sar2sar_ratio.png"
+        },
+        {
+          "id": "baseline_sar_cnn",
+          "label": "Baseline \u2014 SAR-CNN",
+          "despeckledUrl": "/data/previews/agri_po_baseline_sar_cnn.png",
+          "despeckledStretchedUrl": "/data/previews/agri_po_baseline_sar_cnn_stretched.png",
+          "ratioUrl": "/data/previews/agri_po_baseline_sar_cnn_ratio.png"
+        }
+      ]
+    },
+    {
+      "id": "river_adige",
+      "label": "Adige River & Orchards",
+      "sourcePatch": "test_001017.npy",
+      "sceneId": "S1A_IW_GRDH_1SDV_20240825T052731",
+      "split": "test",
+      "noisyUrl": "/data/previews/river_adige_noisy.png",
+      "methods": [
+        {
+          "id": "real_a1_refined",
+          "label": "Ours A1 Refined (Non-blind Residual)",
+          "despeckledUrl": "/data/previews/river_adige_real_a1_refined.png",
+          "despeckledStretchedUrl": "/data/previews/river_adige_real_a1_refined_stretched.png",
+          "ratioUrl": "/data/previews/river_adige_real_a1_refined_ratio.png"
+        },
+        {
+          "id": "real_a1_gamma_nll",
+          "label": "Ours A1 (Gamma NLL)",
+          "despeckledUrl": "/data/previews/river_adige_real_a1_gamma_nll.png",
+          "despeckledStretchedUrl": "/data/previews/river_adige_real_a1_gamma_nll_stretched.png",
+          "ratioUrl": "/data/previews/river_adige_real_a1_gamma_nll_ratio.png"
+        },
+        {
+          "id": "real_a2_bias_mse",
+          "label": "Ablation A2 (Bias-MSE)",
+          "despeckledUrl": "/data/previews/river_adige_real_a2_bias_mse.png",
+          "despeckledStretchedUrl": "/data/previews/river_adige_real_a2_bias_mse_stretched.png",
+          "ratioUrl": "/data/previews/river_adige_real_a2_bias_mse_ratio.png"
+        },
+        {
+          "id": "real_a4_standard_mse",
+          "label": "Ablation A4 (Std MSE)",
+          "despeckledUrl": "/data/previews/river_adige_real_a4_standard_mse.png",
+          "despeckledStretchedUrl": "/data/previews/river_adige_real_a4_standard_mse_stretched.png",
+          "ratioUrl": "/data/previews/river_adige_real_a4_standard_mse_ratio.png"
+        },
+        {
+          "id": "baseline_sar2sar",
+          "label": "Baseline \u2014 SAR2SAR",
+          "despeckledUrl": "/data/previews/river_adige_baseline_sar2sar.png",
+          "despeckledStretchedUrl": "/data/previews/river_adige_baseline_sar2sar_stretched.png",
+          "ratioUrl": "/data/previews/river_adige_baseline_sar2sar_ratio.png"
+        },
+        {
+          "id": "baseline_sar_cnn",
+          "label": "Baseline \u2014 SAR-CNN",
+          "despeckledUrl": "/data/previews/river_adige_baseline_sar_cnn.png",
+          "despeckledStretchedUrl": "/data/previews/river_adige_baseline_sar_cnn_stretched.png",
+          "ratioUrl": "/data/previews/river_adige_baseline_sar_cnn_ratio.png"
+        }
+      ]
+    },
+    {
+      "id": "suburban_villa",
+      "label": "Villafranca Airfield & Town",
+      "sourcePatch": "test_000855.npy",
+      "sceneId": "S1A_IW_GRDH_1SDV_20240825T052731",
+      "split": "test",
+      "noisyUrl": "/data/previews/suburban_villa_noisy.png",
+      "methods": [
+        {
+          "id": "real_a1_refined",
+          "label": "Ours A1 Refined (Non-blind Residual)",
+          "despeckledUrl": "/data/previews/suburban_villa_real_a1_refined.png",
+          "despeckledStretchedUrl": "/data/previews/suburban_villa_real_a1_refined_stretched.png",
+          "ratioUrl": "/data/previews/suburban_villa_real_a1_refined_ratio.png"
+        },
+        {
+          "id": "real_a1_gamma_nll",
+          "label": "Ours A1 (Gamma NLL)",
+          "despeckledUrl": "/data/previews/suburban_villa_real_a1_gamma_nll.png",
+          "despeckledStretchedUrl": "/data/previews/suburban_villa_real_a1_gamma_nll_stretched.png",
+          "ratioUrl": "/data/previews/suburban_villa_real_a1_gamma_nll_ratio.png"
+        },
+        {
+          "id": "real_a2_bias_mse",
+          "label": "Ablation A2 (Bias-MSE)",
+          "despeckledUrl": "/data/previews/suburban_villa_real_a2_bias_mse.png",
+          "despeckledStretchedUrl": "/data/previews/suburban_villa_real_a2_bias_mse_stretched.png",
+          "ratioUrl": "/data/previews/suburban_villa_real_a2_bias_mse_ratio.png"
+        },
+        {
+          "id": "real_a4_standard_mse",
+          "label": "Ablation A4 (Std MSE)",
+          "despeckledUrl": "/data/previews/suburban_villa_real_a4_standard_mse.png",
+          "despeckledStretchedUrl": "/data/previews/suburban_villa_real_a4_standard_mse_stretched.png",
+          "ratioUrl": "/data/previews/suburban_villa_real_a4_standard_mse_ratio.png"
+        },
+        {
+          "id": "baseline_sar2sar",
+          "label": "Baseline \u2014 SAR2SAR",
+          "despeckledUrl": "/data/previews/suburban_villa_baseline_sar2sar.png",
+          "despeckledStretchedUrl": "/data/previews/suburban_villa_baseline_sar2sar_stretched.png",
+          "ratioUrl": "/data/previews/suburban_villa_baseline_sar2sar_ratio.png"
+        },
+        {
+          "id": "baseline_sar_cnn",
+          "label": "Baseline \u2014 SAR-CNN",
+          "despeckledUrl": "/data/previews/suburban_villa_baseline_sar_cnn.png",
+          "despeckledStretchedUrl": "/data/previews/suburban_villa_baseline_sar_cnn_stretched.png",
+          "ratioUrl": "/data/previews/suburban_villa_baseline_sar_cnn_ratio.png"
+        }
+      ]
+    },
+    {
+      "id": "hills_north",
+      "label": "Valpolicella Foothills (Terrain)",
+      "sourcePatch": "test_000208.npy",
+      "sceneId": "S1A_IW_GRDH_1SDV_20240825T052731",
+      "split": "test",
+      "noisyUrl": "/data/previews/hills_north_noisy.png",
+      "methods": [
+        {
+          "id": "real_a1_refined",
+          "label": "Ours A1 Refined (Non-blind Residual)",
+          "despeckledUrl": "/data/previews/hills_north_real_a1_refined.png",
+          "despeckledStretchedUrl": "/data/previews/hills_north_real_a1_refined_stretched.png",
+          "ratioUrl": "/data/previews/hills_north_real_a1_refined_ratio.png"
+        },
+        {
+          "id": "real_a1_gamma_nll",
+          "label": "Ours A1 (Gamma NLL)",
+          "despeckledUrl": "/data/previews/hills_north_real_a1_gamma_nll.png",
+          "despeckledStretchedUrl": "/data/previews/hills_north_real_a1_gamma_nll_stretched.png",
+          "ratioUrl": "/data/previews/hills_north_real_a1_gamma_nll_ratio.png"
+        },
+        {
+          "id": "real_a2_bias_mse",
+          "label": "Ablation A2 (Bias-MSE)",
+          "despeckledUrl": "/data/previews/hills_north_real_a2_bias_mse.png",
+          "despeckledStretchedUrl": "/data/previews/hills_north_real_a2_bias_mse_stretched.png",
+          "ratioUrl": "/data/previews/hills_north_real_a2_bias_mse_ratio.png"
+        },
+        {
+          "id": "real_a4_standard_mse",
+          "label": "Ablation A4 (Std MSE)",
+          "despeckledUrl": "/data/previews/hills_north_real_a4_standard_mse.png",
+          "despeckledStretchedUrl": "/data/previews/hills_north_real_a4_standard_mse_stretched.png",
+          "ratioUrl": "/data/previews/hills_north_real_a4_standard_mse_ratio.png"
+        },
+        {
+          "id": "baseline_sar2sar",
+          "label": "Baseline \u2014 SAR2SAR",
+          "despeckledUrl": "/data/previews/hills_north_baseline_sar2sar.png",
+          "despeckledStretchedUrl": "/data/previews/hills_north_baseline_sar2sar_stretched.png",
+          "ratioUrl": "/data/previews/hills_north_baseline_sar2sar_ratio.png"
+        },
+        {
+          "id": "baseline_sar_cnn",
+          "label": "Baseline \u2014 SAR-CNN",
+          "despeckledUrl": "/data/previews/hills_north_baseline_sar_cnn.png",
+          "despeckledStretchedUrl": "/data/previews/hills_north_baseline_sar_cnn_stretched.png",
+          "ratioUrl": "/data/previews/hills_north_baseline_sar_cnn_ratio.png"
+        }
+      ]
+    },
+    {
+      "id": "mixed_east",
+      "label": "Soave & Highway Corridor",
+      "sourcePatch": "test_000640.npy",
+      "sceneId": "S1A_IW_GRDH_1SDV_20240825T052731",
+      "split": "test",
+      "noisyUrl": "/data/previews/mixed_east_noisy.png",
+      "methods": [
+        {
+          "id": "real_a1_refined",
+          "label": "Ours A1 Refined (Non-blind Residual)",
+          "despeckledUrl": "/data/previews/mixed_east_real_a1_refined.png",
+          "despeckledStretchedUrl": "/data/previews/mixed_east_real_a1_refined_stretched.png",
+          "ratioUrl": "/data/previews/mixed_east_real_a1_refined_ratio.png"
+        },
+        {
+          "id": "real_a1_gamma_nll",
+          "label": "Ours A1 (Gamma NLL)",
+          "despeckledUrl": "/data/previews/mixed_east_real_a1_gamma_nll.png",
+          "despeckledStretchedUrl": "/data/previews/mixed_east_real_a1_gamma_nll_stretched.png",
+          "ratioUrl": "/data/previews/mixed_east_real_a1_gamma_nll_ratio.png"
+        },
+        {
+          "id": "real_a2_bias_mse",
+          "label": "Ablation A2 (Bias-MSE)",
+          "despeckledUrl": "/data/previews/mixed_east_real_a2_bias_mse.png",
+          "despeckledStretchedUrl": "/data/previews/mixed_east_real_a2_bias_mse_stretched.png",
+          "ratioUrl": "/data/previews/mixed_east_real_a2_bias_mse_ratio.png"
+        },
+        {
+          "id": "real_a4_standard_mse",
+          "label": "Ablation A4 (Std MSE)",
+          "despeckledUrl": "/data/previews/mixed_east_real_a4_standard_mse.png",
+          "despeckledStretchedUrl": "/data/previews/mixed_east_real_a4_standard_mse_stretched.png",
+          "ratioUrl": "/data/previews/mixed_east_real_a4_standard_mse_ratio.png"
+        },
+        {
+          "id": "baseline_sar2sar",
+          "label": "Baseline \u2014 SAR2SAR",
+          "despeckledUrl": "/data/previews/mixed_east_baseline_sar2sar.png",
+          "despeckledStretchedUrl": "/data/previews/mixed_east_baseline_sar2sar_stretched.png",
+          "ratioUrl": "/data/previews/mixed_east_baseline_sar2sar_ratio.png"
+        },
+        {
+          "id": "baseline_sar_cnn",
+          "label": "Baseline \u2014 SAR-CNN",
+          "despeckledUrl": "/data/previews/mixed_east_baseline_sar_cnn.png",
+          "despeckledStretchedUrl": "/data/previews/mixed_east_baseline_sar_cnn_stretched.png",
+          "ratioUrl": "/data/previews/mixed_east_baseline_sar_cnn_ratio.png"
+        }
+      ]
+    },
+    {
+      "id": "shore_sirmione",
+      "label": "Sirmione Water Patch (Lake Garda)",
+      "sourcePatch": "test_000384.npy",
+      "sceneId": "S1A_IW_GRDH_1SDV_20240825T052731",
+      "split": "test",
+      "noisyUrl": "/data/previews/shore_sirmione_noisy.png",
+      "methods": [
+        {
+          "id": "real_a1_refined",
+          "label": "Ours A1 Refined (Non-blind Residual)",
+          "despeckledUrl": "/data/previews/shore_sirmione_real_a1_refined.png",
+          "despeckledStretchedUrl": "/data/previews/shore_sirmione_real_a1_refined_stretched.png",
+          "ratioUrl": "/data/previews/shore_sirmione_real_a1_refined_ratio.png"
+        },
+        {
+          "id": "real_a1_gamma_nll",
+          "label": "Ours A1 (Gamma NLL)",
+          "despeckledUrl": "/data/previews/shore_sirmione_real_a1_gamma_nll.png",
+          "despeckledStretchedUrl": "/data/previews/shore_sirmione_real_a1_gamma_nll_stretched.png",
+          "ratioUrl": "/data/previews/shore_sirmione_real_a1_gamma_nll_ratio.png"
+        },
+        {
+          "id": "real_a2_bias_mse",
+          "label": "Ablation A2 (Bias-MSE)",
+          "despeckledUrl": "/data/previews/shore_sirmione_real_a2_bias_mse.png",
+          "despeckledStretchedUrl": "/data/previews/shore_sirmione_real_a2_bias_mse_stretched.png",
+          "ratioUrl": "/data/previews/shore_sirmione_real_a2_bias_mse_ratio.png"
+        },
+        {
+          "id": "real_a4_standard_mse",
+          "label": "Ablation A4 (Std MSE)",
+          "despeckledUrl": "/data/previews/shore_sirmione_real_a4_standard_mse.png",
+          "despeckledStretchedUrl": "/data/previews/shore_sirmione_real_a4_standard_mse_stretched.png",
+          "ratioUrl": "/data/previews/shore_sirmione_real_a4_standard_mse_ratio.png"
+        },
+        {
+          "id": "baseline_sar2sar",
+          "label": "Baseline \u2014 SAR2SAR",
+          "despeckledUrl": "/data/previews/shore_sirmione_baseline_sar2sar.png",
+          "despeckledStretchedUrl": "/data/previews/shore_sirmione_baseline_sar2sar_stretched.png",
+          "ratioUrl": "/data/previews/shore_sirmione_baseline_sar2sar_ratio.png"
+        },
+        {
+          "id": "baseline_sar_cnn",
+          "label": "Baseline \u2014 SAR-CNN",
+          "despeckledUrl": "/data/previews/shore_sirmione_baseline_sar_cnn.png",
+          "despeckledStretchedUrl": "/data/previews/shore_sirmione_baseline_sar_cnn_stretched.png",
+          "ratioUrl": "/data/previews/shore_sirmione_baseline_sar_cnn_ratio.png"
+        }
+      ]
+    },
+    {
+      "id": "water_garda",
+      "label": "Lake Garda (Homogeneous Water)",
+      "sourcePatch": "test_000120.npy",
+      "sceneId": "S1A_IW_GRDH_1SDV_20240825T052731",
+      "split": "test",
+      "noisyUrl": "/data/previews/water_garda_noisy.png",
+      "methods": [
+        {
+          "id": "real_a1_refined",
+          "label": "Ours A1 Refined (Non-blind Residual)",
+          "despeckledUrl": "/data/previews/water_garda_real_a1_refined.png",
+          "despeckledStretchedUrl": "/data/previews/water_garda_real_a1_refined_stretched.png",
+          "ratioUrl": "/data/previews/water_garda_real_a1_refined_ratio.png"
+        },
+        {
+          "id": "real_a1_gamma_nll",
+          "label": "Ours A1 (Gamma NLL)",
+          "despeckledUrl": "/data/previews/water_garda_real_a1_gamma_nll.png",
+          "despeckledStretchedUrl": "/data/previews/water_garda_real_a1_gamma_nll_stretched.png",
+          "ratioUrl": "/data/previews/water_garda_real_a1_gamma_nll_ratio.png"
+        },
+        {
+          "id": "real_a2_bias_mse",
+          "label": "Ablation A2 (Bias-MSE)",
+          "despeckledUrl": "/data/previews/water_garda_real_a2_bias_mse.png",
+          "despeckledStretchedUrl": "/data/previews/water_garda_real_a2_bias_mse_stretched.png",
+          "ratioUrl": "/data/previews/water_garda_real_a2_bias_mse_ratio.png"
+        },
+        {
+          "id": "real_a4_standard_mse",
+          "label": "Ablation A4 (Std MSE)",
+          "despeckledUrl": "/data/previews/water_garda_real_a4_standard_mse.png",
+          "despeckledStretchedUrl": "/data/previews/water_garda_real_a4_standard_mse_stretched.png",
+          "ratioUrl": "/data/previews/water_garda_real_a4_standard_mse_ratio.png"
+        },
+        {
+          "id": "baseline_sar2sar",
+          "label": "Baseline \u2014 SAR2SAR",
+          "despeckledUrl": "/data/previews/water_garda_baseline_sar2sar.png",
+          "despeckledStretchedUrl": "/data/previews/water_garda_baseline_sar2sar_stretched.png",
+          "ratioUrl": "/data/previews/water_garda_baseline_sar2sar_ratio.png"
+        },
+        {
+          "id": "baseline_sar_cnn",
+          "label": "Baseline \u2014 SAR-CNN",
+          "despeckledUrl": "/data/previews/water_garda_baseline_sar_cnn.png",
+          "despeckledStretchedUrl": "/data/previews/water_garda_baseline_sar_cnn_stretched.png",
+          "ratioUrl": "/data/previews/water_garda_baseline_sar_cnn_ratio.png"
+        }
+      ]
+    }
+  ]
+}

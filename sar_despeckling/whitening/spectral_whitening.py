@@ -22,8 +22,15 @@ import numpy as np
 import torch
 import torch.nn as nn
 from scipy.ndimage import gaussian_filter
+from scipy.signal.windows import tukey
 
-__all__ = ["spectral_whitening", "sub_pixel_look_pair", "SpectralWhiteningModule"]
+__all__ = [
+    "spectral_whitening",
+    "fit_speckle_filter",
+    "whiten_with_speckle_filter",
+    "sub_pixel_look_pair",
+    "SpectralWhiteningModule",
+]
 
 
 def spectral_whitening(
@@ -50,17 +57,110 @@ def spectral_whitening(
     if slc_patch.ndim != 2:
         raise ValueError(f"Expected 2-D complex array, got shape {slc_patch.shape}")
 
-    Z = np.fft.fft2(slc_patch)
+    H, W = slc_patch.shape
+    # Smooth 5% edge taper avoids periodic FFT wrap-around spikes at patch borders.
+    win = np.outer(tukey(H, alpha=0.05), tukey(W, alpha=0.05)).astype(np.float32)
+    Z = np.fft.fft2(slc_patch * win)
     P = np.abs(Z) ** 2
 
-    # Smooth PSD estimate (reduces noise in the whitening filter)
-    P_smooth = gaussian_filter(P, sigma=psd_smooth_sigma) + eps
+    # Smooth shifted PSD estimate with wrap-around boundary handling (periodic DFT).
+    P_smooth = (
+        np.fft.ifftshift(
+            gaussian_filter(np.fft.fftshift(P), sigma=psd_smooth_sigma, mode="wrap")
+        )
+        + eps
+    )
 
-    W = 1.0 / np.sqrt(P_smooth)
-    Z_w = Z * W
+    W_filt = 1.0 / np.sqrt(P_smooth)
+    Z_w = Z * W_filt
     z_w = np.fft.ifft2(Z_w)
     I_w = np.abs(z_w) ** 2
     return I_w.astype(np.float32)
+
+
+def _doppler_center_shift(az_profile: np.ndarray, bh: int) -> int:
+    ang = np.arange(bh, dtype=np.float64) * (2.0 * np.pi / bh)
+    mu_ang = float(np.angle((az_profile * np.exp(1j * ang)).sum()))
+    return int(round((mu_ang % (2.0 * np.pi)) / (2.0 * np.pi) * bh))
+
+
+def _apply_block_filter(
+    slc_patch: np.ndarray,
+    W_base: np.ndarray,
+    bh: int,
+) -> np.ndarray:
+    H, W = slc_patch.shape
+    if W != W_base.shape[1] or H < bh:
+        raise ValueError(
+            f"SLC shape {slc_patch.shape} incompatible with filter shape {W_base.shape}."
+        )
+    step = max(bh // 2, 1)
+    win = np.hanning(bh + 2)[1:-1][:, None].astype(np.float32)
+    out = np.zeros_like(slc_patch, dtype=np.complex64)
+    wsum = np.zeros((H, 1), dtype=np.float32)
+
+    y_starts = list(range(0, H - bh + 1, step))
+    if y_starts[-1] != H - bh:
+        y_starts.append(H - bh)
+    for y0 in y_starts:
+        blk = slc_patch[y0 : y0 + bh, :]
+        Z = np.fft.fft2(blk)
+        az = (np.abs(Z) ** 2).mean(axis=1)
+        shift = _doppler_center_shift(az, bh)
+        zw = np.fft.ifft2(Z * np.roll(W_base, shift, axis=0))
+        out[y0 : y0 + bh, :] += zw * win
+        wsum[y0 : y0 + bh, :] += win
+    out /= np.maximum(wsum, 1e-8)
+    return (np.abs(out) ** 2).astype(np.float32)
+
+
+def fit_speckle_filter(
+    homogeneous_slc_patches: list[np.ndarray],
+    block_height: int = 32,
+    reg_frac: float = 0.005,
+) -> np.ndarray:
+    """
+    Estimate a radiometrically calibrated whitening filter from homogeneous SLC ROIs.
+
+    Averages Doppler-centered block power spectra across homogeneous patches so the
+    filter captures only the SAR system speckle spectrum rather than scene structure.
+    """
+    if not homogeneous_slc_patches:
+        raise ValueError("homogeneous_slc_patches must not be empty.")
+    block_psds: list[np.ndarray] = []
+    for z in homogeneous_slc_patches:
+        if z.ndim != 2:
+            raise ValueError(f"Expected 2-D complex array, got shape {z.shape}")
+        zn = z / np.sqrt(float(np.mean(np.abs(z) ** 2)) + 1e-12)
+        for y0 in range(0, z.shape[0] - block_height + 1, block_height):
+            blk = zn[y0 : y0 + block_height, :]
+            P = np.abs(np.fft.fft2(blk)) ** 2
+            shift = _doppler_center_shift(P.mean(axis=1), block_height)
+            block_psds.append(np.roll(P, -shift, axis=0))
+    P_template = np.mean(block_psds, axis=0)
+    Ps = np.fft.ifftshift(
+        gaussian_filter(np.fft.fftshift(P_template), sigma=(1.0, 2.0), mode="wrap")
+    )
+    eps = reg_frac * float(np.median(Ps))
+    W_base = 1.0 / np.sqrt(Ps + eps)
+    ratios = [
+        float(_apply_block_filter(z, W_base, block_height).mean() / (float(np.mean(np.abs(z) ** 2)) + 1e-12))
+        for z in homogeneous_slc_patches
+    ]
+    W_base = W_base / np.sqrt(float(np.mean(ratios)) + 1e-12)
+    return W_base.astype(np.float32)
+
+
+def whiten_with_speckle_filter(
+    slc_patch: np.ndarray,
+    W_base: np.ndarray,
+) -> np.ndarray:
+    """
+    Apply a pre-estimated homogeneous-ROI speckle whitening filter to an SLC patch.
+    """
+    if slc_patch.ndim != 2:
+        raise ValueError(f"Expected 2-D complex array, got shape {slc_patch.shape}")
+    return _apply_block_filter(slc_patch, W_base, bh=W_base.shape[0])
 
 
 def sub_pixel_look_pair(

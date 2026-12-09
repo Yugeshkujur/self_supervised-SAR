@@ -1,0 +1,34 @@
+# Real Sentinel-1 GRD training — Variant A1 (Gamma NLL, default)
+train_dir:   "data/processed/patches_real_grd/train"
+val_dir:     "data/processed/patches_real_grd/val"
+pair_dir:    "data/processed/patches_real_grd/pair"
+synthetic:   false
+clean_dir:   "data/processed/patches/clean_train"
+
+base_channels: 64
+depth:         4
+input_domain:  "log"
+
+loss:       "gamma_nll"
+L:          5
+whitening:  true
+
+lr:           0.0001
+weight_decay: 0.00001
+grad_clip:    1.0
+
+max_epochs:          20
+early_stop_patience: 20
+T_max:               20
+
+batch_size:  16
+patch_size:  256
+num_workers: 2
+seed:        42
+
+use_wandb:     false
+wandb_project: "sar-despeckling"
+run_name:      "real_a1_gamma_nll"
+
+checkpoint_dir: "checkpoints/real_s1"
+log_interval:   50

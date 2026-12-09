@@ -5,6 +5,8 @@ from .metrics import (
     enl,
     ratio_image_stats,
     edge_preservation_index,
+    touzi_edge_preservation,
+    gradient_correlation,
     radiometric_bias,
     SAREvaluator,
 )
@@ -15,6 +17,8 @@ __all__ = [
     "enl",
     "ratio_image_stats",
     "edge_preservation_index",
+    "touzi_edge_preservation",
+    "gradient_correlation",
     "radiometric_bias",
     "SAREvaluator",
 ]

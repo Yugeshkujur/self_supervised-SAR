@@ -1,0 +1,159 @@
+Device: cuda
+Model parameters: 7,703,233
+A:\ML 6thsem\self_supervised-SAR\train.py:229: FutureWarning: `torch.cuda.amp.GradScaler(args...)` is deprecated. Please use `torch.amp.GradScaler('cuda', args...)` instead.
+  scaler = torch.cuda.amp.GradScaler(enabled=torch.cuda.is_available())
+A:\ML 6thsem\self_supervised-SAR\train.py:248: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with torch.cuda.amp.autocast(enabled=torch.cuda.is_available()):
+  [E1 S0] loss=5.78802
+  [E1 S50] loss=1.75729
+  [E1 S100] loss=1.87168
+  [E1 S150] loss=1.51320
+  [E1 S200] loss=1.14595
+  [E1 S250] loss=0.98209
+A:\ML 6thsem\self_supervised-SAR\train.py:327: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with torch.cuda.amp.autocast(enabled=torch.cuda.is_available()):
+Epoch   1/20 | train=1.90575 | val=0.93099 | 103.9s
+  → Saved best checkpoint (val_loss=0.93099)
+  [E2 S0] loss=1.04671
+  [E2 S50] loss=0.93328
+  [E2 S100] loss=0.86698
+  [E2 S150] loss=0.50216
+  [E2 S200] loss=0.91101
+  [E2 S250] loss=0.42482
+Epoch   2/20 | train=0.69490 | val=0.32970 | 103.0s
+  → Saved best checkpoint (val_loss=0.32970)
+  [E3 S0] loss=0.39179
+  [E3 S50] loss=0.53186
+  [E3 S100] loss=0.28428
+  [E3 S150] loss=0.30591
+  [E3 S200] loss=0.29802
+  [E3 S250] loss=0.34312
+Epoch   3/20 | train=0.35403 | val=0.14538 | 103.3s
+  → Saved best checkpoint (val_loss=0.14538)
+  [E4 S0] loss=0.32632
+  [E4 S50] loss=0.31483
+  [E4 S100] loss=0.28832
+  [E4 S150] loss=0.30092
+  [E4 S200] loss=0.35645
+  [E4 S250] loss=0.27514
+Epoch   4/20 | train=0.30980 | val=0.14615 | 104.3s
+  [E5 S0] loss=0.28028
+  [E5 S50] loss=0.28432
+  [E5 S100] loss=0.31317
+  [E5 S150] loss=0.28667
+  [E5 S200] loss=0.32118
+  [E5 S250] loss=0.26978
+Epoch   5/20 | train=0.30070 | val=0.13690 | 104.6s
+  → Saved best checkpoint (val_loss=0.13690)
+  [E6 S0] loss=0.29088
+  [E6 S50] loss=0.29271
+  [E6 S100] loss=0.37574
+  [E6 S150] loss=0.30035
+  [E6 S200] loss=0.29760
+  [E6 S250] loss=0.32053
+Epoch   6/20 | train=0.29603 | val=0.16054 | 105.0s
+  [E7 S0] loss=0.27495
+  [E7 S50] loss=0.27997
+  [E7 S100] loss=0.28348
+  [E7 S150] loss=0.26825
+  [E7 S200] loss=0.28174
+  [E7 S250] loss=0.30472
+Epoch   7/20 | train=0.28574 | val=0.13378 | 104.9s
+  → Saved best checkpoint (val_loss=0.13378)
+  [E8 S0] loss=0.26635
+  [E8 S50] loss=0.27206
+  [E8 S100] loss=0.28911
+  [E8 S150] loss=0.30637
+  [E8 S200] loss=0.26124
+  [E8 S250] loss=0.29508
+Epoch   8/20 | train=0.28545 | val=0.14373 | 106.4s
+  [E9 S0] loss=0.29902
+  [E9 S50] loss=0.25302
+  [E9 S100] loss=0.27783
+  [E9 S150] loss=0.27473
+  [E9 S200] loss=0.26692
+  [E9 S250] loss=0.35158
+Epoch   9/20 | train=0.28506 | val=0.13624 | 106.5s
+  [E10 S0] loss=0.31697
+  [E10 S50] loss=0.29172
+  [E10 S100] loss=0.26951
+  [E10 S150] loss=0.27496
+  [E10 S200] loss=0.25329
+  [E10 S250] loss=0.29126
+Epoch  10/20 | train=0.28027 | val=0.15772 | 106.1s
+  [E11 S0] loss=0.29739
+  [E11 S50] loss=0.26286
+  [E11 S100] loss=0.30765
+  [E11 S150] loss=0.29691
+  [E11 S200] loss=0.27830
+  [E11 S250] loss=0.25239
+Epoch  11/20 | train=0.27910 | val=0.12388 | 105.9s
+  → Saved best checkpoint (val_loss=0.12388)
+  [E12 S0] loss=0.27693
+  [E12 S50] loss=0.29317
+  [E12 S100] loss=0.30952
+  [E12 S150] loss=0.25056
+  [E12 S200] loss=0.31299
+  [E12 S250] loss=0.29188
+Epoch  12/20 | train=0.27894 | val=0.14154 | 103.4s
+  [E13 S0] loss=0.28959
+  [E13 S50] loss=0.25210
+  [E13 S100] loss=0.29453
+  [E13 S150] loss=0.26538
+  [E13 S200] loss=0.26130
+  [E13 S250] loss=0.28351
+Epoch  13/20 | train=0.27834 | val=0.13181 | 104.9s
+  [E14 S0] loss=0.28493
+  [E14 S50] loss=0.29720
+  [E14 S100] loss=0.25834
+  [E14 S150] loss=0.26171
+  [E14 S200] loss=0.27101
+  [E14 S250] loss=0.27020
+Epoch  14/20 | train=0.27741 | val=0.13711 | 105.4s
+  [E15 S0] loss=0.27050
+  [E15 S50] loss=0.25229
+  [E15 S100] loss=0.27924
+  [E15 S150] loss=0.25210
+  [E15 S200] loss=0.27383
+  [E15 S250] loss=0.25146
+Epoch  15/20 | train=0.27742 | val=0.13934 | 105.6s
+  [E16 S0] loss=0.28349
+  [E16 S50] loss=0.25725
+  [E16 S100] loss=0.26603
+  [E16 S150] loss=0.25980
+  [E16 S200] loss=0.33833
+  [E16 S250] loss=0.28473
+Epoch  16/20 | train=0.27649 | val=0.13645 | 105.6s
+  [E17 S0] loss=0.29765
+  [E17 S50] loss=0.27222
+  [E17 S100] loss=0.25627
+  [E17 S150] loss=0.30665
+  [E17 S200] loss=0.27009
+  [E17 S250] loss=0.25417
+Epoch  17/20 | train=0.27609 | val=0.12481 | 105.6s
+  [E18 S0] loss=0.29089
+  [E18 S50] loss=0.27127
+  [E18 S100] loss=0.25943
+  [E18 S150] loss=0.26436
+  [E18 S200] loss=0.26946
+  [E18 S250] loss=0.27401
+Epoch  18/20 | train=0.27420 | val=0.13653 | 106.0s
+  [E19 S0] loss=0.26509
+  [E19 S50] loss=0.29171
+  [E19 S100] loss=0.27626
+  [E19 S150] loss=0.25075
+  [E19 S200] loss=0.26356
+  [E19 S250] loss=0.31455
+Epoch  19/20 | train=0.27406 | val=0.13165 | 106.7s
+  [E20 S0] loss=0.26787
+  [E20 S50] loss=0.28787
+  [E20 S100] loss=0.27251
+  [E20 S150] loss=0.28330
+  [E20 S200] loss=0.25218
+  [E20 S250] loss=0.27667
+Epoch  20/20 | train=0.27355 | val=0.14210 | 105.4s
+Training complete.
+Loaded checkpoint from checkpoints/real_s1/real_a4_standard_mse/best.pt (epoch 11)
+Evaluating (real):   0%|          | 0/93 [00:00<?, ?it/s]Evaluating (real):   1%|          | 1/93 [00:05<08:00,  5.22s/it]Evaluating (real):   2%|▏         | 2/93 [00:05<03:23,  2.24s/it]Evaluating (real):   3%|▎         | 3/93 [00:05<01:55,  1.28s/it]Evaluating (real):   4%|▍         | 4/93 [00:05<01:13,  1.21it/s]Evaluating (real):   5%|▌         | 5/93 [00:05<00:50,  1.73it/s]Evaluating (real):   6%|▋         | 6/93 [00:05<00:37,  2.34it/s]Evaluating (real):   8%|▊         | 7/93 [00:06<00:28,  2.98it/s]Evaluating (real):   9%|▊         | 8/93 [00:06<00:23,  3.66it/s]Evaluating (real):  10%|▉         | 9/93 [00:06<00:19,  4.22it/s]Evaluating (real):  11%|█         | 10/93 [00:06<00:17,  4.78it/s]Evaluating (real):  12%|█▏        | 11/93 [00:06<00:15,  5.29it/s]Evaluating (real):  13%|█▎        | 12/93 [00:06<00:14,  5.72it/s]Evaluating (real):  14%|█▍        | 13/93 [00:06<00:13,  6.03it/s]Evaluating (real):  15%|█▌        | 14/93 [00:07<00:12,  6.23it/s]Evaluating (real):  16%|█▌        | 15/93 [00:07<00:12,  6.20it/s]Evaluating (real):  17%|█▋        | 16/93 [00:07<00:12,  6.28it/s]Evaluating (real):  18%|█▊        | 17/93 [00:07<00:11,  6.65it/s]Evaluating (real):  19%|█▉        | 18/93 [00:07<00:10,  6.97it/s]Evaluating (real):  20%|██        | 19/93 [00:07<00:10,  7.13it/s]Evaluating (real):  22%|██▏       | 20/93 [00:07<00:10,  7.04it/s]Evaluating (real):  23%|██▎       | 21/93 [00:08<00:10,  6.81it/s]Evaluating (real):  24%|██▎       | 22/93 [00:08<00:10,  6.78it/s]Evaluating (real):  25%|██▍       | 23/93 [00:08<00:10,  7.00it/s]Evaluating (real):  26%|██▌       | 24/93 [00:08<00:09,  7.17it/s]Evaluating (real):  27%|██▋       | 25/93 [00:08<00:09,  6.96it/s]Evaluating (real):  28%|██▊       | 26/93 [00:08<00:09,  6.91it/s]Evaluating (real):  29%|██▉       | 27/93 [00:08<00:09,  7.10it/s]Evaluating (real):  30%|███       | 28/93 [00:09<00:09,  6.97it/s]Evaluating (real):  31%|███       | 29/93 [00:09<00:09,  6.97it/s]Evaluating (real):  32%|███▏      | 30/93 [00:09<00:09,  6.91it/s]Evaluating (real):  33%|███▎      | 31/93 [00:09<00:09,  6.86it/s]Evaluating (real):  34%|███▍      | 32/93 [00:09<00:08,  7.02it/s]Evaluating (real):  35%|███▌      | 33/93 [00:09<00:08,  7.10it/s]Evaluating (real):  37%|███▋      | 34/93 [00:09<00:08,  7.24it/s]Evaluating (real):  38%|███▊      | 35/93 [00:10<00:08,  7.03it/s]Evaluating (real):  39%|███▊      | 36/93 [00:10<00:08,  6.83it/s]Evaluating (real):  40%|███▉      | 37/93 [00:10<00:07,  7.07it/s]Evaluating (real):  41%|████      | 38/93 [00:10<00:07,  7.26it/s]Evaluating (real):  42%|████▏     | 39/93 [00:10<00:07,  7.21it/s]Evaluating (real):  43%|████▎     | 40/93 [00:10<00:07,  7.07it/s]Evaluating (real):  44%|████▍     | 41/93 [00:10<00:07,  6.97it/s]Evaluating (real):  45%|████▌     | 42/93 [00:11<00:07,  7.19it/s]Evaluating (real):  46%|████▌     | 43/93 [00:11<00:06,  7.32it/s]Evaluating (real):  47%|████▋     | 44/93 [00:11<00:06,  7.45it/s]Evaluating (real):  48%|████▊     | 45/93 [00:11<00:06,  7.48it/s]Evaluating (real):  49%|████▉     | 46/93 [00:11<00:06,  7.34it/s]Evaluating (real):  51%|█████     | 47/93 [00:11<00:06,  7.21it/s]Evaluating (real):  52%|█████▏    | 48/93 [00:11<00:06,  7.14it/s]Evaluating (real):  53%|█████▎    | 49/93 [00:12<00:06,  7.27it/s]Evaluating (real):  54%|█████▍    | 50/93 [00:12<00:05,  7.41it/s]Evaluating (real):  55%|█████▍    | 51/93 [00:12<00:05,  7.33it/s]Evaluating (real):  56%|█████▌    | 52/93 [00:12<00:05,  7.38it/s]Evaluating (real):  57%|█████▋    | 53/93 [00:12<00:05,  7.32it/s]Evaluating (real):  58%|█████▊    | 54/93 [00:12<00:05,  7.23it/s]Evaluating (real):  59%|█████▉    | 55/93 [00:12<00:05,  7.25it/s]Evaluating (real):  60%|██████    | 56/93 [00:12<00:05,  7.26it/s]Evaluating (real):  61%|██████▏   | 57/93 [00:13<00:05,  7.18it/s]Evaluating (real):  62%|██████▏   | 58/93 [00:13<00:04,  7.08it/s]Evaluating (real):  63%|██████▎   | 59/93 [00:13<00:04,  7.04it/s]Evaluating (real):  65%|██████▍   | 60/93 [00:13<00:04,  7.03it/s]Evaluating (real):  66%|██████▌   | 61/93 [00:13<00:04,  7.02it/s]Evaluating (real):  67%|██████▋   | 62/93 [00:13<00:04,  7.12it/s]Evaluating (real):  68%|██████▊   | 63/93 [00:13<00:04,  7.24it/s]Evaluating (real):  69%|██████▉   | 64/93 [00:14<00:03,  7.34it/s]Evaluating (real):  70%|██████▉   | 65/93 [00:14<00:03,  7.41it/s]Evaluating (real):  71%|███████   | 66/93 [00:14<00:03,  7.42it/s]Evaluating (real):  72%|███████▏  | 67/93 [00:14<00:03,  7.47it/s]Evaluating (real):  73%|███████▎  | 68/93 [00:14<00:03,  7.18it/s]Evaluating (real):  74%|███████▍  | 69/93 [00:14<00:03,  7.00it/s]Evaluating (real):  75%|███████▌  | 70/93 [00:14<00:03,  7.03it/s]Evaluating (real):  76%|███████▋  | 71/93 [00:15<00:03,  6.77it/s]Evaluating (real):  77%|███████▋  | 72/93 [00:15<00:03,  6.80it/s]Evaluating (real):  78%|███████▊  | 73/93 [00:15<00:02,  6.96it/s]Evaluating (real):  80%|███████▉  | 74/93 [00:15<00:02,  7.03it/s]Evaluating (real):  81%|████████  | 75/93 [00:15<00:02,  7.22it/s]Evaluating (real):  82%|████████▏ | 76/93 [00:15<00:02,  7.37it/s]Evaluating (real):  83%|████████▎ | 77/93 [00:15<00:02,  7.43it/s]Evaluating (real):  84%|████████▍ | 78/93 [00:16<00:02,  7.44it/s]Evaluating (real):  85%|████████▍ | 79/93 [00:16<00:01,  7.47it/s]Evaluating (real):  86%|████████▌ | 80/93 [00:16<00:01,  7.54it/s]Evaluating (real):  87%|████████▋ | 81/93 [00:16<00:01,  7.55it/s]Evaluating (real):  88%|████████▊ | 82/93 [00:16<00:01,  7.45it/s]Evaluating (real):  89%|████████▉ | 83/93 [00:16<00:01,  7.44it/s]Evaluating (real):  90%|█████████ | 84/93 [00:16<00:01,  7.14it/s]Evaluating (real):  91%|█████████▏| 85/93 [00:17<00:01,  7.24it/s]Evaluating (real):  92%|█████████▏| 86/93 [00:17<00:00,  7.33it/s]Evaluating (real):  94%|█████████▎| 87/93 [00:17<00:00,  7.42it/s]Evaluating (real):  95%|█████████▍| 88/93 [00:17<00:00,  7.49it/s]Evaluating (real):  96%|█████████▌| 89/93 [00:17<00:00,  7.39it/s]Evaluating (real):  97%|█████████▋| 90/93 [00:17<00:00,  7.32it/s]Evaluating (real):  98%|█████████▊| 91/93 [00:17<00:00,  7.27it/s]Evaluating (real):  99%|█████████▉| 92/93 [00:17<00:00,  7.27it/s]Evaluating (real): 100%|██████████| 93/93 [00:18<00:00,  7.90it/s]Evaluating (real): 100%|██████████| 93/93 [00:18<00:00,  5.05it/s]
+
+Saved to results/real_a4_standard_mse.json

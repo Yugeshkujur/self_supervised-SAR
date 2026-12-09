@@ -1,0 +1,44 @@
+{
+  "git_commit": "17b2604f3b840487fc493df0a83f577adf223c5c",
+  "config": {
+    "slc_zip": "S1A_IW_SLC__1SDV_20240602T052732_20240602T052759_054140_06956E_2DD2.zip",
+    "swath": "iw2",
+    "max_patches": 60,
+    "max_lag": 8,
+    "psd_smooth_sigma": 3.0
+  },
+  "n_patches": 60,
+  "max_lag": 8,
+  "psd_smooth_sigma": 3.0,
+  "before": {
+    "lag1_range": 0.45212642494573285,
+    "lag1_azimuth": 0.5204144498027022,
+    "lag2_range": 0.20100849592111703,
+    "lag2_azimuth": 0.16083392115185166,
+    "interior_lag1_range": 0.44848193703539047,
+    "interior_lag1_azimuth": 0.5192403815907773,
+    "max_abs_offcenter": 0.5204144505805982,
+    "subpixel_pair_corr_mean": 0.4523302642614961,
+    "complex_lag1_range": 0.5328697193346992,
+    "complex_lag1_azimuth": 0.13037765542900448
+  },
+  "after": {
+    "lag1_range": 0.41620813899403775,
+    "lag1_azimuth": 0.5330242987673107,
+    "lag2_range": 0.31467566217014836,
+    "lag2_azimuth": 0.22453055260720467,
+    "interior_lag1_range": 0.24181384946567228,
+    "interior_lag1_azimuth": 0.48477338806585085,
+    "max_abs_offcenter": 0.5330242987673107,
+    "lag2_range_mean": 0.31467566217014836,
+    "complex_lag1_range": 0.23499404777150917,
+    "complex_lag1_azimuth": 0.02779468815271082
+  },
+  "homogeneous_cv_lt_1_35": {
+    "n_patches": 10,
+    "before_interior_lag1_range": 0.3147000222616468,
+    "before_interior_lag1_azimuth": 0.3982705373686599,
+    "after_interior_lag1_range": 0.06109907823658049,
+    "after_interior_lag1_azimuth": 0.35312351408011083
+  }
+}

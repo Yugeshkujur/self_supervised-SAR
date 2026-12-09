@@ -1,0 +1,47 @@
+:root {
+  /* Palette */
+  --color-cream: #FBF7F0;
+  --color-burgundy: #3B1C24;
+  --color-gold: #C59B27;
+  --color-ink: #18181B;
+  --color-ink-muted: #52525B;
+  --color-gold-light: #E8C96A;
+  --color-surface: #FFFFFF;
+  --color-muted: #EDE7D9;
+  --color-border: #D9CEBA;
+  --color-danger: #991B1B;
+  --color-danger-bg: #FEF2F2;
+  --color-success: #166534;
+  --color-success-bg: #F0FDF4;
+
+  /* Typography */
+  --font-serif: 'Playfair Display', Georgia, serif;
+  --font-sans: 'Source Sans 3', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Courier New', monospace;
+
+  /* Scale (1.25 ratio) */
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-md: 1rem;
+  --text-lg: 1.25rem;
+  --text-xl: 1.563rem;
+  --text-2xl: 1.953rem;
+
+  /* Spacing (8-pt grid) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --space-16: 64px;
+
+  /* Radii */
+  --radius-sm: 2px;
+  --radius-md: 4px;
+  --radius-lg: 8px;
+
+  /* Layout */
+  --max-width: 1200px;
+}

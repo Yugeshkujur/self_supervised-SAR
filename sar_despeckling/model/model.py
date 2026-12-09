@@ -60,22 +60,12 @@ class ConvBlock(nn.Module):
 
 class SARDespeckleUNet(nn.Module):
     """
-    Blind-Spot U-Net for self-supervised SAR despeckling.
+    U-Net for self-supervised SAR despeckling.
 
-    Args:
-        in_channels:   Number of input channels (1 for single-pol SAR).
-        base_channels: Channels in the first encoder block (default 64).
-        depth:         Number of encoder levels (default 4, giving 64→512).
-        input_domain:  'log' or 'intensity' (affects preprocessing only;
-                       the network architecture is identical either way).
-
-    Input:
-        x: Noisy SAR patch, shape (B, in_channels, H, W).
-           Use log-intensity or intensity depending on chosen loss.
-
-    Output:
-        R̂: Positive reflectivity estimate, shape (B, 1, H, W).
-            Use exp() to convert from log if needed.
+    Supports both blind-spot single-image mode (``blind_spot=True``) and
+    standard non-blind Noise2Noise mode (``blind_spot=False``), transposed-conv
+    or bilinear+conv upsampling, and direct Softplus intensity or log-residual
+    reflectivity prediction.
     """
 
     def __init__(
@@ -84,33 +74,54 @@ class SARDespeckleUNet(nn.Module):
         base_channels: int = 64,
         depth: int = 4,
         input_domain: str = "log",
+        blind_spot: bool = True,
+        upsample_mode: str = "transpose",
+        residual: bool = False,
     ) -> None:
         super().__init__()
+        if upsample_mode not in {"transpose", "bilinear"}:
+            raise ValueError(f"Unsupported upsample_mode: {upsample_mode}")
+        if residual and input_domain != "log":
+            raise ValueError("Log-residual head requires input_domain='log'.")
+
         self.input_domain = input_domain
+        self.blind_spot = blind_spot
+        self.upsample_mode = upsample_mode
+        self.residual = residual
         ch = base_channels
 
         # ---- Encoder ----
-        # enc1 uses BlindSpotConv2d; out_ch must be divisible by 4
-        self.enc1 = ConvBlock(in_channels, ch,     blind_spot=True)
+        self.enc1 = ConvBlock(in_channels, ch,     blind_spot=blind_spot)
         self.enc2 = ConvBlock(ch,          ch * 2, blind_spot=False)
         self.enc3 = ConvBlock(ch * 2,      ch * 4, blind_spot=False)
         self.enc4 = ConvBlock(ch * 4,      ch * 8, blind_spot=False)   # bottleneck
 
         self.pool = nn.MaxPool2d(2, 2)
 
+        def _up(in_c: int, out_c: int) -> nn.Module:
+            if upsample_mode == "bilinear":
+                return nn.Sequential(
+                    nn.Upsample(scale_factor=2, mode="bilinear", align_corners=False),
+                    nn.Conv2d(in_c, out_c, kernel_size=3, padding=1, bias=False),
+                )
+            return nn.ConvTranspose2d(in_c, out_c, kernel_size=2, stride=2)
+
         # ---- Decoder ----
-        self.up3  = nn.ConvTranspose2d(ch * 8, ch * 4, kernel_size=2, stride=2)
+        self.up3  = _up(ch * 8, ch * 4)
         self.dec3 = ConvBlock(ch * 8, ch * 4, blind_spot=False)   # concat: ch*4+ch*4
-        self.up2  = nn.ConvTranspose2d(ch * 4, ch * 2, kernel_size=2, stride=2)
+        self.up2  = _up(ch * 4, ch * 2)
         self.dec2 = ConvBlock(ch * 4, ch * 2, blind_spot=False)
-        self.up1  = nn.ConvTranspose2d(ch * 2, ch,     kernel_size=2, stride=2)
+        self.up1  = _up(ch * 2, ch)
         self.dec1 = ConvBlock(ch * 2, ch,     blind_spot=False)
 
         # ---- Output head ----
-        self.head = nn.Sequential(
-            nn.Conv2d(ch, 1, kernel_size=1),
-            nn.Softplus(),   # ensures R̂ > 0
-        )
+        if residual:
+            self.head = nn.Conv2d(ch, 1, kernel_size=1)
+        else:
+            self.head = nn.Sequential(
+                nn.Conv2d(ch, 1, kernel_size=1),
+                nn.Softplus(),   # ensures R̂ > 0
+            )
 
     def forward(self, x: Tensor) -> Tensor:
         # Encoder
@@ -124,7 +135,11 @@ class SARDespeckleUNet(nn.Module):
         d2 = self.dec2(torch.cat([self.up2(d3), e2], dim=1))   # (B, ch*2, H/2, W/2)
         d1 = self.dec1(torch.cat([self.up1(d2), e1], dim=1))   # (B, ch,   H,   W  )
 
-        return self.head(d1)   # (B, 1, H, W) — positive reflectivity R̂
+        out = self.head(d1)
+        if self.residual:
+            # Predict log-reflectivity residual around log input and exponentiate cleanly
+            return torch.exp(torch.clamp(x[:, :1] - out, min=-18.0, max=12.0))
+        return out   # (B, 1, H, W) — positive reflectivity R̂
 
     @property
     def num_parameters(self) -> int:

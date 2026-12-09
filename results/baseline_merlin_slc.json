@@ -1,0 +1,29 @@
+{
+  "git_commit": "17b2604f3b840487fc493df0a83f577adf223c5c",
+  "baseline": "MERLIN",
+  "source": "https://github.com/hi-paris/deepdespeckling",
+  "status": "ok",
+  "status_reason": "Reproduced with upstream constants.py (M_s=12.385, m_s=-log(0.001)); positive bias (~1.13) stems from upstream m_s sign convention.",
+  "config": {
+    "model_name": "Sentinel-TOPS",
+    "amp_scale": 300.0,
+    "weights": "sentinel_tops.pth"
+  },
+  "slc_dir": "data\\processed\\patches_real_slc",
+  "n_patches": 60,
+  "noisy_L": 1,
+  "Touzi_EPI_mean": 0.8996498317984946,
+  "Touzi_EPI_std": 0.06974744344409778,
+  "Touzi_EPI_scope": "high_cv_edge_patches",
+  "grad_ratio_legacy": 0.17893925174541836,
+  "ratio_mean": 0.8041065353512616,
+  "ratio_std": 0.817216780755466,
+  "ratio_enl": 0.9682352384954559,
+  "ratio_grad_corr_mean": 0.03356508942310427,
+  "RadBias_mean": 1.126437734909759,
+  "RadBias_std": 0.030808736514626303,
+  "RadBias_scope": "homogeneous_patches (CV < 1.35)",
+  "rois": {},
+  "hom_ENL_noisy": 0.8127638781623825,
+  "hom_ENL_despeckled": 37.30633811456942
+}

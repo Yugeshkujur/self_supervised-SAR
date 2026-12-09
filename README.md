@@ -117,6 +117,24 @@ python evaluate.py \
     --output results/gamma_nll_L1.json
 ```
 
+### 5. Open the Results Dashboard
+
+```bash
+cd dashboard
+npm install        # first time only
+npm run dev        # opens Vite server at http://localhost:5173
+```
+
+To verify or serve a production build:
+
+```bash
+npm run typecheck
+npm run lint
+npm test
+npm run build
+npm run preview
+```
+
 ---
 
 ## Mathematical Foundations

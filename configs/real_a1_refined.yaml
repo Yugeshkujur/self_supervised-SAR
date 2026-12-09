@@ -1,0 +1,39 @@
+# Refined Sentinel-1 GRD training: paired N2N Conv2d, bilinear+conv upsampling,
+# log-residual head, and hollow-ring temporal change weighting.
+train_dir:   "data/processed/patches_real_grd/train"
+val_dir:     "data/processed/patches_real_grd/val"
+pair_dir:    "data/processed/patches_real_grd/pair"
+synthetic:   false
+clean_dir:   "data/processed/patches/clean_train"
+
+base_channels: 64
+depth:         4
+input_domain:  "log"
+blind_spot:    false
+upsample_mode: "bilinear"
+residual:      true
+
+loss:                   "gamma_nll"
+L:                      5
+whitening:              false
+temporal_change_weight: true
+
+lr:           0.0001
+weight_decay: 0.00001
+grad_clip:    1.0
+
+max_epochs:          12
+early_stop_patience: 6
+T_max:               12
+
+batch_size:  16
+patch_size:  256
+num_workers: 0
+seed:        42
+
+use_wandb:     false
+wandb_project: "sar-despeckling"
+run_name:      "real_a1_refined"
+
+checkpoint_dir: "checkpoints/real_s1"
+log_interval:   50

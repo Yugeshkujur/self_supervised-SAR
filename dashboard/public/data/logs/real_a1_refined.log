@@ -1,0 +1,72 @@
+Device: cuda
+Model parameters: 8,558,721
+A:\ML 6thsem\self_supervised-SAR\train.py:266: FutureWarning: `torch.cuda.amp.GradScaler(args...)` is deprecated. Please use `torch.amp.GradScaler('cuda', args...)` instead.
+  scaler = torch.cuda.amp.GradScaler(enabled=torch.cuda.is_available())
+A:\ML 6thsem\self_supervised-SAR\train.py:285: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with torch.cuda.amp.autocast(enabled=torch.cuda.is_available()):
+  [E1 S0] loss=-4.20865
+  [E1 S50] loss=-6.51856
+  [E1 S100] loss=-7.47442
+  [E1 S150] loss=-5.75610
+  [E1 S200] loss=-7.68400
+  [E1 S250] loss=-6.33165
+A:\ML 6thsem\self_supervised-SAR\train.py:365: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with torch.cuda.amp.autocast(enabled=torch.cuda.is_available()):
+Epoch   1/12 | train=-6.30279 | val=-6.63168 | 203.8s
+  → Saved best checkpoint (val_loss=-6.63168)
+  [E2 S0] loss=-6.62735
+  [E2 S50] loss=-6.36248
+  [E2 S100] loss=-6.56172
+  [E2 S150] loss=-5.92667
+  [E2 S200] loss=-6.33104
+  [E2 S250] loss=-7.74398
+Epoch   2/12 | train=-6.35640 | val=-6.68649 | 135.2s
+  → Saved best checkpoint (val_loss=-6.68649)
+  [E3 S0] loss=-5.69324
+  [E3 S50] loss=-5.94085
+  [E3 S100] loss=-5.31237
+  [E3 S150] loss=-5.83689
+  [E3 S200] loss=-7.06644
+  [E3 S250] loss=-6.36940
+Epoch   3/12 | train=-6.36801 | val=-6.70584 | 133.8s
+  → Saved best checkpoint (val_loss=-6.70584)
+  [E4 S0] loss=-5.30272
+  [E4 S50] loss=-5.49794
+  [E4 S100] loss=-6.02315
+  [E4 S150] loss=-7.75823
+  [E4 S200] loss=-6.39703
+  [E4 S250] loss=-5.96629
+Epoch   4/12 | train=-6.37118 | val=-6.72141 | 133.5s
+  → Saved best checkpoint (val_loss=-6.72141)
+  [E5 S0] loss=-6.10422
+  [E5 S50] loss=-5.94552
+  [E5 S100] loss=-6.24752
+  [E5 S150] loss=-7.08377
+  [E5 S200] loss=-7.09906
+  [E5 S250] loss=-6.32013
+Epoch   5/12 | train=-6.37492 | val=-6.72016 | 133.5s
+  [E6 S0] loss=-6.16762
+  [E6 S50] loss=-5.48016
+  [E6 S100] loss=-5.98877
+  [E6 S150] loss=-5.34131
+  [E6 S200] loss=-5.18388
+  [E6 S250] loss=-5.54069
+Epoch   6/12 | train=-6.37101 | val=-6.75057 | 133.5s
+  → Saved best checkpoint (val_loss=-6.75057)
+  [E7 S0] loss=-5.81263
+  [E7 S50] loss=-7.73332
+  [E7 S100] loss=-6.85689
+  [E7 S150] loss=-6.62921
+  [E7 S200] loss=-6.53097
+  [E7 S250] loss=-6.87102
+Epoch   7/12 | train=-6.37182 | val=-6.76695 | 141.3s
+  → Saved best checkpoint (val_loss=-6.76695)
+  [E8 S0] loss=-6.66439
+  [E8 S50] loss=-6.32830
+  [E8 S100] loss=-7.04157
+  [E8 S150] loss=-5.94504
+  [E8 S200] loss=-6.66284
+  [E8 S250] loss=-5.81762
+Epoch   8/12 | train=-6.37591 | val=-6.74439 | 143.4s
+  [E9 S0] loss=-6.62469
+  [E9 S50] loss=-6.06383

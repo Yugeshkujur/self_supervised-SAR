@@ -1,0 +1,32 @@
+{
+  "git_commit": "17b2604f3b840487fc493df0a83f577adf223c5c",
+  "baseline": "SAR2SAR",
+  "source": "https://github.com/hi-paris/deepdespeckling",
+  "status": "not reproduced: pretrained sar2sar.pth targets multi-look Sentinel-1 GRD (L\u22484.4), not L=1 single-look speckle",
+  "status_reason": "SAR2SAR weights target Sentinel-1 GRD multi-look amplitude; on L=1 speckle PSNR drops below noisy baseline (~9.8 dB).",
+  "config": {
+    "amp_scale": 250.0,
+    "M": 10.089038980848645,
+    "m": -1.429329123112601,
+    "weights": "sar2sar.pth",
+    "L": 1
+  },
+  "clean_dir": "data\\processed\\patches\\clean_test",
+  "L": 1,
+  "noisy_L": 1,
+  "PSNR_mean": 9.763661851078892,
+  "PSNR_std": 2.6359275917483753,
+  "SSIM_mean": 0.05653066235614233,
+  "SSIM_std": 0.04116452503094328,
+  "ENL_mean": 2.04680645264788,
+  "ENL_std": 0.8186774446453186,
+  "grad_corr_mean": 0.10064444982625875,
+  "grad_corr_std": 0.10199856146180816,
+  "ratio_mean": 0.9694109473766958,
+  "ratio_std": 0.7499950531970548,
+  "ratio_enl": 1.6714376168075002,
+  "ratio_grad_corr_mean": -0.04029486182816041,
+  "RadBias_mean": 0.9818044746678487,
+  "RadBias_std": 0.015731674272052625,
+  "n_patches": 20
+}

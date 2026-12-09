@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.egg-info/
+
+# Environment & credentials
+.env
+*.local
+
+# Large raw / processed Sentinel-1 archives & patch dumps
+data/raw/
+data/processed/geotiff_grd/
+data/processed/patches_real_grd/
+data/processed/patches_real_slc/
+outputs/
+
+# Large real-S1 training checkpoints (>500 MB) and third-party baseline repos
+checkpoints/real_s1/
+baselines/
+
+# Dashboard build artifacts & dependencies
+dashboard/node_modules/
+dashboard/dist/
+dashboard/*.tsbuildinfo

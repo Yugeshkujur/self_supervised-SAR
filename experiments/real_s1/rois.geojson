@@ -1,0 +1,328 @@
+{
+  "type": "FeatureCollection",
+  "name": "real_s1_po_valley_rois",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "water_garda_north",
+        "land_cover": "water",
+        "crs_utm": "EPSG:32632",
+        "utm32_bounds": [
+          629280.0,
+          5050240.0,
+          629920.0,
+          5050880.0
+        ],
+        "raw_sigma0_mean": 0.01435,
+        "raw_enl": 7.82,
+        "test_patches": [
+          "test_000120.npy",
+          "test_000121.npy",
+          "test_000158.npy",
+          "test_000159.npy"
+        ]
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              10.657501,
+              45.593678
+            ],
+            [
+              10.665703,
+              45.593558
+            ],
+            [
+              10.665874,
+              45.599317
+            ],
+            [
+              10.657671,
+              45.599436
+            ],
+            [
+              10.657501,
+              45.593678
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "water_garda_south",
+        "land_cover": "water",
+        "crs_utm": "EPSG:32632",
+        "utm32_bounds": [
+          625680.0,
+          5043080.0,
+          626320.0,
+          5043720.0
+        ],
+        "raw_sigma0_mean": 0.01579,
+        "raw_enl": 7.56,
+        "test_patches": [
+          "test_000345.npy",
+          "test_000346.npy"
+        ]
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              10.609523,
+              45.529916
+            ],
+            [
+              10.617716,
+              45.5298
+            ],
+            [
+              10.617881,
+              45.535559
+            ],
+            [
+              10.609687,
+              45.535675
+            ],
+            [
+              10.609523,
+              45.529916
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "agri_po_west",
+        "land_cover": "agriculture",
+        "crs_utm": "EPSG:32632",
+        "utm32_bounds": [
+          644720.0,
+          5012240.0,
+          645360.0,
+          5012880.0
+        ],
+        "raw_sigma0_mean": 0.11137,
+        "raw_enl": 6.32,
+        "test_patches": [
+          "test_001272.npy",
+          "test_001273.npy"
+        ]
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              10.844192,
+              45.248765
+            ],
+            [
+              10.852343,
+              45.248633
+            ],
+            [
+              10.85253,
+              45.254391
+            ],
+            [
+              10.844378,
+              45.254523
+            ],
+            [
+              10.844192,
+              45.248765
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "agri_po_east",
+        "land_cover": "agriculture",
+        "crs_utm": "EPSG:32632",
+        "utm32_bounds": [
+          651680.0,
+          5009200.0,
+          652320.0,
+          5009840.0
+        ],
+        "raw_sigma0_mean": 0.16956,
+        "raw_enl": 5.82,
+        "test_patches": [
+          "test_001354.npy",
+          "test_001392.npy"
+        ]
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              10.931907,
+              45.21995
+            ],
+            [
+              10.940054,
+              45.219812
+            ],
+            [
+              10.94025,
+              45.22557
+            ],
+            [
+              10.932103,
+              45.225708
+            ],
+            [
+              10.931907,
+              45.21995
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "urban_verona_center",
+        "land_cover": "urban",
+        "crs_utm": "EPSG:32632",
+        "utm32_bounds": [
+          656240.0,
+          5032320.0,
+          656880.0,
+          5032960.0
+        ],
+        "raw_sigma0_mean": 1.24554,
+        "raw_enl": 0.2,
+        "test_patches": [
+          "test_000673.npy",
+          "test_000674.npy",
+          "test_000711.npy",
+          "test_000712.npy"
+        ]
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              10.99725,
+              45.42694
+            ],
+            [
+              11.005426,
+              45.426796
+            ],
+            [
+              11.00563,
+              45.432554
+            ],
+            [
+              10.997453,
+              45.432697
+            ],
+            [
+              10.99725,
+              45.42694
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "urban_villafranca",
+        "land_cover": "urban",
+        "crs_utm": "EPSG:32632",
+        "utm32_bounds": [
+          645280.0,
+          5025320.0,
+          645920.0,
+          5025960.0
+        ],
+        "raw_sigma0_mean": 2.26912,
+        "raw_enl": 0.02,
+        "test_patches": [
+          "test_000855.npy",
+          "test_000893.npy"
+        ]
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              10.85516,
+              45.366327
+            ],
+            [
+              10.863328,
+              45.366194
+            ],
+            [
+              10.863517,
+              45.371952
+            ],
+            [
+              10.855348,
+              45.372085
+            ],
+            [
+              10.85516,
+              45.366327
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "edge_shoreline_garda",
+        "land_cover": "edge",
+        "crs_utm": "EPSG:32632",
+        "utm32_bounds": [
+          634450.0,
+          5043980.0,
+          635090.0,
+          5044620.0
+        ],
+        "test_patches": [
+          "test_000314.npy"
+        ]
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "edge_field_po",
+        "land_cover": "edge",
+        "crs_utm": "EPSG:32632",
+        "utm32_bounds": [
+          657440.0,
+          5014840.0,
+          658080.0,
+          5015480.0
+        ],
+        "test_patches": [
+          "test_001207.npy"
+        ]
+      },
+      "geometry": null
+    }
+  ]
+}

@@ -54,11 +54,15 @@ class TrainConfig:
     base_channels: int = 64
     depth:         int = 4
     input_domain:  str = "log"       # 'log' or 'intensity'
+    blind_spot:    bool = True       # False for paired Noise2Noise
+    upsample_mode: str = "transpose" # 'transpose' or 'bilinear'
+    residual:      bool = False      # True -> log-residual reflectivity prediction
 
     # Loss
     loss:         str   = "gamma_nll"   # 'gamma_nll' | 'bias_corrected_mse' | 'standard_mse'
     L:            int   = 1             # number of looks
     whitening:    bool  = True          # apply spectral whitening pre-processing
+    temporal_change_weight: bool = False # downweight real temporal change in pair_dir training
 
     # Optimiser
     lr:           float = 1e-4
@@ -121,6 +125,61 @@ def _build_loss(cfg: TrainConfig) -> nn.Module:
 
 def _make_run_name(cfg: TrainConfig) -> str:
     return f"{cfg.loss}__L{cfg.L}__ws{int(cfg.whitening)}__seed{cfg.seed}"
+
+
+def _temporal_change_weights(
+    raw_log_i1: torch.Tensor,
+    raw_log_i2: torch.Tensor,
+    tau: float = 0.5,
+    sigma: float = 0.5,
+) -> torch.Tensor:
+    """
+    Unbiased hollow-ring 5x5 local log-ratio change weight in [0.05, 1.0].
+
+    Excludes the centre pixel so weight w(x) is strictly independent of target
+    pixel speckle I2(x), preserving E[w(x) * I2(x) | w(x)] = w(x) * R2(x).
+    """
+    diff = raw_log_i2 - raw_log_i1
+    k = torch.ones((1, 1, 5, 5), device=diff.device, dtype=diff.dtype)
+    k[0, 0, 2, 2] = 0.0
+    k = k / k.sum()
+    padded = torch.nn.functional.pad(diff, (2, 2, 2, 2), mode="reflect")
+    local_delta = torch.nn.functional.conv2d(padded, k).abs()
+    excess = torch.clamp(local_delta - tau, min=0.0)
+    return torch.clamp(torch.exp(-0.5 * (excess / sigma) ** 2), min=0.05).detach()
+
+
+def _compute_loss(
+    pred: torch.Tensor,
+    target: torch.Tensor,
+    criterion: nn.Module,
+    cfg: TrainConfig,
+    inputs: torch.Tensor | None = None,
+) -> torch.Tensor:
+    """Compute loss with target domain aligned to SARPatchDataset/SyntheticSARDataset."""
+    if cfg.input_domain == "log":
+        from scipy.special import digamma
+        bias = float(digamma(cfg.L) - np.log(cfg.L))
+        raw_log_i2 = target + bias
+        raw_log_i1 = (inputs + bias) if inputs is not None else None
+    else:
+        raw_log_i2 = torch.log(target.clamp(min=1e-7))
+        raw_log_i1 = torch.log(inputs.clamp(min=1e-7)) if inputs is not None else None
+
+    if cfg.loss == "gamma_nll":
+        i2_intensity = torch.exp(raw_log_i2) if cfg.input_domain == "log" else target
+        if cfg.temporal_change_weight and raw_log_i1 is not None:
+            w = _temporal_change_weights(raw_log_i1, raw_log_i2)
+            pred_safe = pred.clamp(min=1e-7)
+            elem = cfg.L * (torch.log(pred_safe) + i2_intensity / pred_safe)
+            return (w * elem).sum() / w.sum().clamp(min=1e-6)
+        return criterion(pred, i2_intensity)
+    if cfg.loss == "bias_corrected_mse":
+        pred_log = torch.log(pred.clamp(min=1e-7))
+        return criterion(pred_log, raw_log_i2)
+    # standard_mse: log-domain N2N MSE exhibits digamma bias (Theorem 1)
+    pred_log = torch.log(pred.clamp(min=1e-7))
+    return criterion(pred_log, raw_log_i2)
 
 
 # ---------------------------------------------------------------------------
@@ -188,6 +247,9 @@ def train(cfg: TrainConfig) -> None:
         base_channels=cfg.base_channels,
         depth=cfg.depth,
         input_domain=cfg.input_domain,
+        blind_spot=cfg.blind_spot,
+        upsample_mode=cfg.upsample_mode,
+        residual=cfg.residual,
     ).to(device)
     print(f"Model parameters: {model.num_parameters:,}")
 
@@ -222,21 +284,7 @@ def train(cfg: TrainConfig) -> None:
 
             with torch.cuda.amp.autocast(enabled=torch.cuda.is_available()):
                 pred = model(I1)                       # (B,1,H,W) positive R̂
-
-                if cfg.loss == "gamma_nll":
-                    # pred is intensity; I2 is log → convert back to intensity
-                    if cfg.input_domain == "log":
-                        from scipy.special import digamma
-                        bias = float(digamma(cfg.L) - np.log(cfg.L))
-                        I2_intensity = torch.exp(I2 + bias)
-                    else:
-                        I2_intensity = I2
-                    loss = criterion(pred, I2_intensity)
-                elif cfg.loss == "bias_corrected_mse":
-                    pred_log = torch.log(pred.clamp(min=1e-7))
-                    loss = criterion(pred_log, I2)
-                else:
-                    loss = criterion(pred, I2)
+                loss = _compute_loss(pred, I2, criterion, cfg, inputs=I1)
 
             scaler.scale(loss).backward()
             scaler.unscale_(optimizer)
@@ -305,6 +353,7 @@ def _validate(
 ) -> float:
     model.eval()
     total_loss = 0.0
+    n2v_mask_val = (not cfg.synthetic) and (not cfg.blind_spot)
     with torch.no_grad():
         for batch in loader:
             if cfg.synthetic:
@@ -314,20 +363,30 @@ def _validate(
             I1, I2 = I1.to(device), I2.to(device)
 
             with torch.cuda.amp.autocast(enabled=torch.cuda.is_available()):
-                pred = model(I1)
-                if cfg.loss == "gamma_nll":
-                    if cfg.input_domain == "log":
-                        from scipy.special import digamma
-                        bias = float(digamma(cfg.L) - np.log(cfg.L))
-                        I2_int = torch.exp(I2 + bias)
-                    else:
-                        I2_int = I2
-                    loss = criterion(pred, I2_int)
-                elif cfg.loss == "bias_corrected_mse":
-                    pred_log = torch.log(pred.clamp(min=1e-7))
-                    loss = criterion(pred_log, I2)
+                if n2v_mask_val:
+                    # Mask a stride-4 grid with its 5x5 outer-ring mean (radius 2) so non-blind
+                    # Noise2Noise models cannot cheat single-image val_loss by copying input pixels.
+                    k = torch.zeros((1, 1, 5, 5), device=device, dtype=I1.dtype)
+                    k[0, 0, 0, :] = 1.0
+                    k[0, 0, -1, :] = 1.0
+                    k[0, 0, :, 0] = 1.0
+                    k[0, 0, :, -1] = 1.0
+                    k = k / k.sum()
+                    ring_avg = torch.nn.functional.conv2d(
+                        torch.nn.functional.pad(I1, (2, 2, 2, 2), mode="reflect"), k
+                    )
+                    mask = torch.zeros_like(I1, dtype=torch.bool)
+                    mask[:, :, 1::4, 1::4] = True
+                    I1_in = torch.where(mask, ring_avg, I1)
+                    pred = model(I1_in)
+                    from scipy.special import digamma
+                    bias = float(digamma(cfg.L) - np.log(cfg.L))
+                    i2_int = torch.exp(I2 + bias) if cfg.input_domain == "log" else I2
+                    pred_m = pred[mask].clamp(min=1e-7)
+                    loss = (cfg.L * (torch.log(pred_m) + i2_int[mask] / pred_m)).mean()
                 else:
-                    loss = criterion(pred, I2)
+                    pred = model(I1)
+                    loss = _compute_loss(pred, I2, criterion, cfg)
             total_loss += loss.item()
     return total_loss / max(len(loader), 1)
 

@@ -7,8 +7,10 @@ import pytest
 
 from sar_despeckling.whitening import spectral_whitening
 from sar_despeckling.whitening.spectral_whitening import (
-    sub_pixel_look_pair,
     compute_autocorrelation_2d,
+    fit_speckle_filter,
+    sub_pixel_look_pair,
+    whiten_with_speckle_filter,
 )
 
 
@@ -102,3 +104,41 @@ class TestSubPixelLookPair:
         )
         I1, I2 = sub_pixel_look_pair(slc)
         assert not np.allclose(I1, I2), "I1 and I2 should differ (different pixels)"
+
+
+class TestHomogeneousSpeckleFilter:
+    def test_fit_and_whiten_reduces_lags_1_to_3_and_preserves_mean(self) -> None:
+        """Speckle filter estimated from homogeneous patches lowers lag 1-3 corr without crushing edge mean."""
+        from scipy.ndimage import gaussian_filter
+
+        rng = np.random.default_rng(123)
+        H, W = 128, 128
+        hom_patches = []
+        for _ in range(6):
+            re = gaussian_filter(rng.standard_normal((H, W)), sigma=1.5)
+            im = gaussian_filter(rng.standard_normal((H, W)), sigma=1.5)
+            hom_patches.append((re + 1j * im).astype(np.complex64))
+
+        W_filt = fit_speckle_filter(hom_patches, block_height=32)
+
+        # Verify lag 1-3 autocorrelation decreases on held-out homogeneous patch
+        re_t = gaussian_filter(rng.standard_normal((H, W)), sigma=1.5)
+        im_t = gaussian_filter(rng.standard_normal((H, W)), sigma=1.5)
+        test_hom = (re_t + 1j * im_t).astype(np.complex64)
+        I_raw = (np.abs(test_hom) ** 2).astype(np.float32)
+        I_w = whiten_with_speckle_filter(test_hom, W_filt)
+
+        ac_raw = compute_autocorrelation_2d(I_raw[8:-8, 8:-8], max_lag=3)
+        ac_w = compute_autocorrelation_2d(I_w[8:-8, 8:-8], max_lag=3)
+        for lag in (1, 2, 3):
+            assert abs(ac_w[3, 3 + lag]) < abs(ac_raw[3, 3 + lag])
+            assert abs(ac_w[3 + lag, 3]) < abs(ac_raw[3 + lag, 3])
+
+        # Verify radiometric mean preservation on a step-edge patch (old per-patch crushes it by ~1/HW)
+        amp_mask = np.ones((H, W), dtype=np.float32)
+        amp_mask[:, W // 2 :] = 4.0
+        edge_slc = test_hom * amp_mask
+        I_edge_raw = (np.abs(edge_slc) ** 2).astype(np.float32)
+        I_edge_w = whiten_with_speckle_filter(edge_slc, W_filt)
+        mean_ratio = float(I_edge_w.mean() / I_edge_raw.mean())
+        assert 0.5 < mean_ratio < 1.5, f"Expected radiometric preservation near 1.0, got {mean_ratio}"

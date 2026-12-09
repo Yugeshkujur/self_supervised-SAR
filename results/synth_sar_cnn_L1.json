@@ -1,0 +1,30 @@
+{
+  "git_commit": "17b2604f3b840487fc493df0a83f577adf223c5c",
+  "baseline": "SAR-CNN",
+  "source": "https://github.com/grip-unina/SAR-CNN",
+  "status": "ok",
+  "status_reason": null,
+  "config": {
+    "weights": "SAR_CNN_e50.t7",
+    "L": 1,
+    "clean_dir": "data\\processed\\patches\\clean_test"
+  },
+  "clean_dir": "data\\processed\\patches\\clean_test",
+  "L": 1,
+  "noisy_L": 1,
+  "PSNR_mean": 27.0850355603026,
+  "PSNR_std": 2.089489548924015,
+  "SSIM_mean": 0.7420575585195955,
+  "SSIM_std": 0.16430851101814306,
+  "ENL_mean": 88.16291260829476,
+  "ENL_std": 150.73471257710395,
+  "grad_corr_mean": 0.5867501359778455,
+  "grad_corr_std": 0.371370480929482,
+  "ratio_mean": 0.9989736925037169,
+  "ratio_std": 0.9663971054030684,
+  "ratio_enl": 1.0686043194714772,
+  "ratio_grad_corr_mean": -0.006042890445184276,
+  "RadBias_mean": 0.9813410621381292,
+  "RadBias_std": 0.006746428655218393,
+  "n_patches": 20
+}

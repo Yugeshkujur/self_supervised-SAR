@@ -1,0 +1,147 @@
+{
+  "git_commit": "17b2604f3b840487fc493df0a83f577adf223c5c",
+  "baseline": "SAR-CNN",
+  "source": "https://github.com/grip-unina/SAR-CNN",
+  "status": "not reproduced: pretrained SAR_CNN_e50.t7 targets L=1 synthetic speckle only and overflows on bright L=5 GRD urban reflectors",
+  "status_reason": "Pretrained weights target L=1 synthetic amplitude in [0,1]; exp(2*y_log) overflows on high-sigma0 L=5 GRD pixels.",
+  "config": {
+    "weights": "SAR_CNN_e50.t7",
+    "batch_size": 16
+  },
+  "test_dir": "data\\processed\\patches_real_grd\\test",
+  "n_patches": 1482,
+  "noisy_L": 5,
+  "Touzi_EPI_mean": 0.921662407264562,
+  "Touzi_EPI_std": 0.005739276502459534,
+  "Touzi_EPI_scope": "annotated_edge_rois",
+  "grad_ratio_legacy": 6.304271526861063,
+  "ratio_mean": 0.9717892127009301,
+  "ratio_std": 0.3922784727193136,
+  "ratio_enl": 6.193174374638909,
+  "ratio_grad_corr_mean": 0.10515061695785492,
+  "RadBias_mean": 1.0168535775964005,
+  "RadBias_std": 0.006054233630635345,
+  "RadBias_scope": "homogeneous_rois (water + agriculture)",
+  "rois": {
+    "water_garda_north": {
+      "ENL_noisy": 7.816165753694416,
+      "ENL_despeckled": 499.5035386074847,
+      "RadiometricBias": 1.0248951149155816,
+      "Touzi_EPI": 0.05663036647755156,
+      "grad_ratio_legacy": 0.03426648327058277,
+      "ratio_mean": 0.9763100910674815,
+      "ratio_enl": 7.944526848844133,
+      "ratio_grad_corr": 0.03429616664919664
+    },
+    "water_garda_south": {
+      "ENL_noisy": 7.562332494404507,
+      "ENL_despeckled": 386.4996174786976,
+      "RadiometricBias": 1.0162415856809726,
+      "Touzi_EPI": 0.06771378385992703,
+      "grad_ratio_legacy": 0.033155809361967735,
+      "ratio_mean": 0.9832673801545337,
+      "ratio_enl": 7.904511900093843,
+      "ratio_grad_corr": 0.10380193223047686
+    },
+    "agri_po_west": {
+      "ENL_noisy": 6.322341447606071,
+      "ENL_despeckled": 211.8728457598794,
+      "RadiometricBias": 1.0183337567905342,
+      "Touzi_EPI": 0.22961585598016715,
+      "grad_ratio_legacy": 0.06296888782524955,
+      "ratio_mean": 0.9753980635941875,
+      "ratio_enl": 7.457795379912205,
+      "ratio_grad_corr": 0.1498332024991006
+    },
+    "agri_po_east": {
+      "ENL_noisy": 5.823675864070898,
+      "ENL_despeckled": 37.02527073933441,
+      "RadiometricBias": 1.0079438529985139,
+      "Touzi_EPI": 0.4642222733771393,
+      "grad_ratio_legacy": 0.07587595604468153,
+      "ratio_mean": 0.9858233287775899,
+      "ratio_enl": 7.751433133957642,
+      "ratio_grad_corr": 0.07109671054694937
+    },
+    "urban_verona_center": {
+      "ENL_noisy": 0.19520680037901214,
+      "ENL_despeckled": 0.05888962122103308,
+      "RadiometricBias": 0.9051671176306251,
+      "Touzi_EPI": 0.8745785257668054,
+      "grad_ratio_legacy": 0.715452958869716,
+      "ratio_mean": 1.0867087088792982,
+      "ratio_enl": 2.5415179503143435,
+      "ratio_grad_corr": 0.002183457598502012
+    },
+    "urban_villafranca": {
+      "ENL_noisy": 0.01660295588912582,
+      "ENL_despeckled": 0.003767822347096318,
+      "RadiometricBias": 2.8775294079945195,
+      "Touzi_EPI": 1.0099312414804005,
+      "grad_ratio_legacy": 3.7076224926381545,
+      "ratio_mean": 1.0396614605125718,
+      "ratio_enl": 2.3571359468855664,
+      "ratio_grad_corr": -0.08557339909828345
+    },
+    "edge_shoreline_garda": {
+      "ENL_noisy": 0.05375222498999497,
+      "ENL_despeckled": 0.18049580780489685,
+      "RadiometricBias": 0.7983154064917216,
+      "Touzi_EPI": 0.9274016837670215,
+      "grad_ratio_legacy": 0.38423219510175055,
+      "ratio_mean": 0.9859592404505925,
+      "ratio_enl": 4.545933151098987,
+      "ratio_grad_corr": 0.29299980511336576
+    },
+    "edge_field_po": {
+      "ENL_noisy": 0.14081100823582243,
+      "ENL_despeckled": 0.2824720536716924,
+      "RadiometricBias": 0.7128781281246139,
+      "Touzi_EPI": 0.9159231307621024,
+      "grad_ratio_legacy": 0.4047058256669167,
+      "ratio_mean": 1.0607048285536287,
+      "ratio_enl": 2.624834261523819,
+      "ratio_grad_corr": 0.329509203520259
+    },
+    "mean_water": {
+      "ENL_noisy": 7.689249124049462,
+      "ENL_despeckled": 443.0015780430912,
+      "RadiometricBias": 1.020568350298277,
+      "Touzi_EPI": 0.062172075168739294,
+      "grad_ratio_legacy": 0.03371114631627525,
+      "ratio_mean": 0.9797887356110075,
+      "ratio_enl": 7.924519374468988,
+      "ratio_grad_corr": 0.06904904943983675
+    },
+    "mean_agriculture": {
+      "ENL_noisy": 6.073008655838485,
+      "ENL_despeckled": 124.4490582496069,
+      "RadiometricBias": 1.013138804894524,
+      "Touzi_EPI": 0.3469190646786532,
+      "grad_ratio_legacy": 0.06942242193496553,
+      "ratio_mean": 0.9806106961858887,
+      "ratio_enl": 7.604614256934923,
+      "ratio_grad_corr": 0.11046495652302499
+    },
+    "mean_urban": {
+      "ENL_noisy": 0.10590487813406899,
+      "ENL_despeckled": 0.0313287217840647,
+      "RadiometricBias": 1.8913482628125724,
+      "Touzi_EPI": 0.9422548836236029,
+      "grad_ratio_legacy": 2.211537725753935,
+      "ratio_mean": 1.063185084695935,
+      "ratio_enl": 2.449326948599955,
+      "ratio_grad_corr": -0.04169497074989072
+    },
+    "mean_edge": {
+      "ENL_noisy": 0.0972816166129087,
+      "ENL_despeckled": 0.23148393073829465,
+      "RadiometricBias": 0.7555967673081678,
+      "Touzi_EPI": 0.921662407264562,
+      "grad_ratio_legacy": 0.39446901038433363,
+      "ratio_mean": 1.0233320345021106,
+      "ratio_enl": 3.5853837063114034,
+      "ratio_grad_corr": 0.31125450431681234
+    }
+  }
+}
